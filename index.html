@@ -1,413 +1,61 @@
-<!DOCTYPE html>
-<html>
-
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>DJ Luca Napoli</title>
-  <link rel="stylesheet" href="styles.css">
-  
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css"
-   integrity="sha512-tS3S5qG0BlhnQROyJXvNjeEM4UpMXHrQfTGmbQ1gKmelCxlSEBUaxhRBj/EFTzpbP4RVSrpEikbmdJobCvhE3g==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css" 
-   integrity="sha512-sMXtMNL1zRzolHYKEujM2AqCLUR9F2C4/05cdbxjjLSRvMQIciEPCQZo++nk7go3BtSuK9kfa/s+a4f4i5pLkw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-  
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luca Napoli | Techno DJ &amp; Producer</title>
+<meta name="description" content="Luca Napoli, Barcelona-based techno DJ and producer. Watch him live at Dune Park and get in touch for bookings.">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#101012;--ink:#f6f5f2;--muted:#c0bdb9;--signal:#ddff55}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+a{color:inherit}a:focus-visible{outline:2px solid var(--signal);outline-offset:5px}
+.wrap{width:min(1360px,100%);margin:auto;padding-inline:clamp(20px,5vw,76px)}
+header,footer{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-block:22px;font-size:.73rem;letter-spacing:.13em;text-transform:uppercase}
+header a,footer a{text-underline-offset:4px}header{border-bottom:1px solid #373639}
+.hero{display:grid;grid-template-columns: minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:clamp(24px,6vw,92px);padding-block:clamp(32px,8vh,105px)}
+h1{font-size:clamp(4rem,9.8vw,9rem);line-height:.83;letter-spacing:-.088em;margin:0 0 24px;text-transform:uppercase;font-weight:900}
+h1 span{display:block}
+.eyebrow{font-size:.72rem;text-transform:uppercase;letter-spacing:.15em;font-weight:750;color:var(--signal);margin:0 0 18px}
+.pitch{font-size:clamp(1.05rem,2.1vw,1.55rem);max-width:26ch;margin:0 0 22px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 15px;border:1px solid #777476;text-decoration:none;font-weight:750}
+.btn.primary{background:var(--signal);border-color:var(--signal);color:#141508}
+.btn:hover{box-shadow:0 0 0 2px var(--ink)}
+.frame{margin:0;min-width:0}
+.thumb{position:relative;display:grid;min-height:185px;aspect-ratio:16/10;place-items:center;overflow:hidden;background:linear-gradient(125deg,#2c2d27,#161917);border:1px solid #535052;text-decoration:none}
+.thumb img{position:absolute;width:100%;height:100%;object-fit:cover;filter:grayscale(100%) brightness(.72);transition:filter .25s}
+.thumb:hover img{filter:grayscale(50%) brightness(.9)}
+.play{z-index:1;display:grid;place-items:center;border:1px solid #fff;width:56px;height:56px;border-radius:50%;background:#0008;color:#fff;font-size:1.2rem}
+figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:3px 12px;color:var(--muted);font-size:.74rem;letter-spacing:.055em;padding-top:10px}
+.proof{border-top:1px solid #373639;padding:19px 0;color:var(--muted);font-size:.82rem}
+footer{border-top:1px solid #373639;flex-wrap:wrap}
+@media(max-width:720px){.hero{grid-template-columns:1fr;padding-block:28px;gap:22px}h1{font-size:clamp(3.35rem,15.2vw,6.6rem);margin-bottom:16px}.eyebrow{margin-bottom:12px}.pitch{margin-bottom:17px}.thumb{aspect-ratio:16/9}header,footer{padding-block:15px}}
+@media(prefers-reduced-motion:reduce){.thumb img{transition:none}}
+</style>
 </head>
-
-<body>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.4/jquery.min.js" integrity="sha512-pumBsjNRGGqkPzKHndZMaAG+bir374sORyzM3uulLV14lN5LyykqNk8eEeUlUkB3U0M4FApyaHraT65ihJhDpQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"
-  integrity="sha512-bPs7Ae6pVvhOSiIcyUClR7/q2OAsRiovw4vAkX+zJbw3ShAeeqezq50RIIcIURq7Oa20rW2n2q+fyXBNcU9lrw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-  
-
-  <nav>
-    <ul>
-      <li><a href="#home"> <img src="Isotipo.png"
-            style="filter:invert(1);display:block; margin:auto; width:60px; height:60px;"></img> </a></li>
-      <li><a href="#about">ABOUT</a></li>
-      <li><a href="#events">EVENTS</a></li>
-      <li><a href="#releases">DISCOGRAPHY</a></li>
-      <li><a href="Luca Napoli - Press Kit.pdf" download="PRESSKIT 2026.pdf">PRESSKIT</a></li>
-      <li><a href="#contact">CONTACT</a></li>
-   
-    </ul>
-  </nav>
-  <header id="home">
-    <video autoplay muted loop style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1;">
-      <source src="promovideo.mp4" type="video/mp4">
-      Tu navegador no admite el elemento de video.
-    </video>
-
-    <img src="Imagotipo 2.png" style="display:block; margin:auto; width:500px; height:500px; filter:invert(1)"></img>
-  
-
-  </header>
-  <section id="about">
-
-    <div class="cardB">
-      <div class="card-bg"></div>
-      <div class="card-content">
-        <div class="bio">
-          <p>From the lands of Miramar, Buenos Aires, Argentina, emerges Luca Napoli, a talented musician whose passion
-            for music has been growing since he delved into the world of guitar and singing at a very young age.</p>
-
-          <p>While he began his musical career in the metal genre, his love for techno quickly took over. His
-            determination and dedication have taken him all over Argentina and Chile, bringing his music to every corner
-            of the continent. His talent did not go unnoticed, and he began signing with some of the top 10 techno
-            record labels, releasing over 35 tracks, remixes, and collaborations with artists from around the world on
-            all streaming platforms.</p>
-
-          <p>Luca's skills as a DJ have allowed him to share the stage with some of the most recognized artists in the
-            industry, including Matt Sasari, MT93, and Ramon Tapia, among others. His contagious energy on stage and
-            ability to create a unique atmosphere in each performance has made him acclaimed by techno fans worldwide.
-          </p>
-
-          <p>Despite his success, Luca remains humble and continues to expand his musical knowledge by absorbing new
-            trends to bring to the dance floor. His passion for music has taken him to places he never imagined, and his
-            story continues to be written day by day as he takes his music to the next level.</p>
-        </div>
-
-      </div>
-    </div>
-
-
-
-  </section>
- <section id="onlinemusic">
-  <iframe style="border-radius:12px" src="https://open.spotify.com/embed/playlist/52eFKF4yWTxEBIr2oNqOJC?utm_source=generator&theme=0" width="100%" height="400" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-  <iframe width="100%" height="300" scrolling="no" frameborder="no" allow="autoplay"
-  src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/1749147462&color=%23ff5500&auto_play=true&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=true"></iframe><div style="font-size: 10px; color: #cccccc;line-break: anywhere;word-break: normal;overflow: hidden;white-space: nowrap;text-overflow: ellipsis; font-family: Interstate,Lucida Grande,Lucida Sans Unicode,Lucida Sans,Garuda,Verdana,Tahoma,sans-serif;font-weight: 100;"><a href="https://soundcloud.com/techno-live-sets" title="Techno Music 2024 - Techno Live Sets" target="_blank" style="color: #cccccc; text-decoration: none;"></a>      <a href="https://soundcloud.com/techno-live-sets/luca-napoli-we-are-resonance-guest-series-211" 
- 
-    style="color: #cccccc; text-decoration: none;"></a></div>
-    <iframe width="100%" height="120" src="https://player-widget.mixcloud.com/widget/iframe/?hide_cover=1&feed=%2FGlamSessions%2Fluca-napoli-bs-as-arg-side-b%2F" frameborder="0" ></iframe>
- 
-   <iframe width="100%" height="120" src="https://player-widget.mixcloud.com/widget/iframe/?hide_cover=1&feed=%2Fciclo-demon-roof%2Fpodcast-demon-roof-63-lucas-napoli%2F" frameborder="0" ></iframe>
-    <iframe width="100%" height="120" src="https://player-widget.mixcloud.com/widget/iframe/?hide_cover=1&feed=%2Fciclo-demon-roof%2Fpodcast-demon-roof-68-lucas-napoli%2F" frameborder="0" ></iframe>
-    <iframe width="100%" height="120" src="https://player-widget.mixcloud.com/widget/iframe/?hide_cover=1&feed=%2Fluca_napoli%2Ftechno-army-luca-napoli-set%2F" frameborder="0" ></iframe>
-    <iframe width="100%" height="120" src="https://player-widget.mixcloud.com/widget/iframe/?hide_cover=1&feed=%2Fluca_napoli%2Funderclub-set%2F" frameborder="0" ></iframe>
-
-
- </section>
-  <section id="events">
-    <section class="cardsx">
-      <div class="cardx">
-        <img src="event1.jpg" alt="Card 1">
-        <h3>Card 1</h3>
-        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-      </div>
-      <div class="cardx">
-        <img src="event2.jpg" alt="Card 2">
-        <h3>Card 2</h3>
-        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-      </div>
-      <div class="cardx">
-        <img src="event3.jpg" alt="Card 3">
-        <h3>Card 3</h3>
-        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-      </div>
-      <div class="cardx">
-        <img src="event4.jpg" alt="Card 4">
-        <h3>Card 4</h3>
-        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-      </div>
-      <div class="cardx">
-        <img src="event5.jpg" alt="Card 5">
-        <h3>Card 5</h3>
-        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-      </div>
-      <div class="cardx">
-        <img src="event6.jpg" alt="Card 6">
-        <h3>Card 6</h3>
-        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-      </div>
-      <div class="cardx">
-        <img src="event7.jpg" alt="Card 6">
-        <h3>Card 6</h3>
-        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-      </div>
-      <div class="cardx">
-        <img src="event8.jpg" alt="Card 6">
-        <h3>Card 6</h3>
-        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-      </div>
-      <div class="cardx">
-        <img src="event9.jpg" alt="Card 6">
-        <h3>Card 6</h3>
-        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-      </div>
-      <div class="cardx">
-        <img src="event10.jpg" alt="Card 6">
-        <h3>Card 6</h3>
-        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-      </div>
-      <div class="cardx">
-        <img src="event11.jpg" alt="Card 6">
-        <h3>Card 6</h3>
-        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-      </div>
-      <div class="cardx">
-        <img src="event12.jpg" alt="Card 6">
-        <h3>Card 6</h3>
-        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-      </div>
-      <div class="cardx">
-        <img src="event13.jpg" alt="Card 6">
-        <h3>Card 6</h3>
-        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-      </div>
-      <div class="cardx">
-        <img src="event14.jpg" alt="Card 6">
-        <h3>Card 6</h3>
-        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-      </div>
-      <div class="cardx">
-        <img src="event15.jpg" alt="Card 6">
-        <h3>Card 6</h3>
-        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-      </div>
-
-    </section>
-  </section>
-
-  
-
-  <section id="releases" class="releases">
-    <div class="container">
-      <div class="card">
-        <div class="card-image">
-          <img src="https://i.scdn.co/image/ab67616d00001e02f9b371df24b6babb0873a2a8" alt="Release 1">
-        </div>
-        <div class="card-content">
-          <h3>Rockstein</h3>
-          <p>Rockstein </p>
-          <p>Burning groove </p>
-          <a href="https://open.spotify.com/album/4M0ES1KB5Q6804yvTFreVJ" target="_blank" class="button">Listen on
-            Spotify</a>
-        </div>
-      </div>
-      <div class="card">
-        <div class="card-image">
-          <img src="https://i.scdn.co/image/ab67616d00001e027c23b78412690e66df9918f0" alt="Release 1">
-        </div>
-        <div class="card-content">
-          <h3>Overdose</h3>
-          <p>Overdose</p>
-          <p>Tetric </p>
-          <a href="https://open.spotify.com/track/3Q2O2s4OxXTlMsFHEhakrd" target="_blank" class="button">Listen on
-            Spotify</a>
-        </div>
-      </div>
-      <div class="card">
-        <div class="card-image">
-          <img src="https://i.scdn.co/image/ab67616d00001e02c66d0a29ae8d4787d7bcb8e8" alt="Release 1">
-        </div>
-        <div class="card-content">
-          <h3>Move Yourself </h3>
-          <p>Move Yourself</p>
-          <p>Move Yourself(domek remix)</p>
-        
-          <a href="https://open.spotify.com/album/44N8ES8PLRXsf7GYTlNH0F?si=OysKjWuSQBKAExx9m02AEw" target="_blank" class="button">Listen on
-            Spotify</a>
-        </div>
-      </div>
-      <div class="card">
-        <div class="card-image">
-          <img src="https://i.scdn.co/image/ab67616d00001e02641c8515039e0869b189ef99" alt="Release 1">
-        </div>
-        <div class="card-content">
-          <h3>Give me a Reason</h3>
-          <p>Give me a Reason</p>
-          <p>Give me a Reason (concrete panther) </p>
-          <a href="https://open.spotify.com/album/3BLhgersgVuVsVGzFAqN0h" target="_blank" class="button">Listen on
-            Spotify</a>
-        </div>
-      </div>
-      
-
-
-
-      <div class="card">
-        <div class="card-image">
-          <img src="https://i.scdn.co/image/ab67616d00001e020c59113ea2cd099edab8b9e7" alt="Release 1">
-        </div>
-        <div class="card-content">
-          <h3>Welcome to the Future</h3>
-          <p>Welcome to the future </p>
-          <p>Get no sleep </p>
-          <a href="https://open.spotify.com/album/0i9hfUZlODRdqt9ZV4btz7" target="_blank" class="button">Listen on
-            Spotify</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-image">
-          <img src="https://i.scdn.co/image/ab67616d00001e02f224beaebc884e478c0b8700" alt="Release 2">
-        </div>
-        
-        <div class="card-content">
-          <h3>The Heat</h3>
-          <p>The Heat</p>
-          <p>The Heat(extended mix)</p>
-          <a href="https://open.spotify.com/track/6oOQy5zjOsxnraWaE3fd1Q" target="_blank" class="button">Listen on
-            Spotify</a>
-        </div>
-      </div>
-      <div class="card">
-        <div class="card-image">
-          <img src="back to the future.jpeg" alt="Release 2">
-        </div>
-
-        <div class="card-content">
-          <h3>Back to the future</h3>
-          <p>Back to the future</p>
-          <p>Release the pressure</p>
-          <a href="https://open.spotify.com/album/715xWO3CXpGFN3Q7g0AF2e" target="_blank" class="button">Listen on
-            Spotify</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-image">
-          <img src="blackout.jpg" alt="Release 2">
-        </div>
-        <div class="card-content">
-          <h3>Black out</h3>
-          <p>Distrust</p>
-          <p>Black out</p>
-
-          <a href="https://open.spotify.com/album/6D0WUJsB4Ph0zIJwSoPdB3" target="_blank" class="button">Listen on
-            Spotify</a>
-        </div>
-      </div>
- 
-
-      <div class="card">
-        <div class="card-image">
-          <img src="https://i.scdn.co/image/ab67616d00001e025c55188487f6ab1919077efd" alt="Release 2">
-        </div>
-        <div class="card-content">
-          <h3>Redemption</h3>
-          <p>Redemption</p>
-          <p>Instrument of sin</p>
-
-          <a href="https://open.spotify.com/album/0NAgrcRBxywwBy3zmZXHLK" target="_blank" class="button">Listen on
-            Spotify</a>
-        </div>
-      </div>
-
-
-      
-
-      <div class="card">
-        <div class="card-image">
-          <img src="saywhat.jpg" alt="Release 2">
-        </div>
-        <div class="card-content">
-          <h3>SayWhatVol 4</h3>
-          <p>VA</p>
-          <p>Megaton</p>
-          <a href="https://open.spotify.com/track/1XnvDYK63JKbA32xkpDWCp" target="_blank" class="button">Listen on
-            Spotify</a>
-        </div>
-      </div>
-      <div class="card">
-        <div class="card-image">
-          <img src="exodia.jpg" alt="Release 2">
-        </div>
-        <div class="card-content">
-          <h3>IAMT </h3>
-          <p>VA</p>
-          <p>Exodia</p>
-          <a href="https://open.spotify.com/track/5mtaszMTD6u2SMkIBSW0SX" target="_blank" class="button">Listen on
-            Spotify</a>
-        </div>
-      </div>
-      <div class="card">
-        <div class="card-image">
-          <img src="nuke.jpg" alt="Release 2">
-        </div>
-        <div class="card-content">
-          <h3>Nuke </h3>
-          <p>Album</p>
-          <p>5 tracks</p>
-          <a href="https://open.spotify.com/album/1vPyiQuvF3I2rswrFwgfCI" target="_blank" class="button">Listen on
-            Spotify</a>
-        </div>
-      </div>
-     
-     
-      <!-- repeat cards for the other releases -->
-    </div>
-  </section>
-  <section id="Sets">
-    
-  <section id="presskit">
-   
-
-    <a href="Luca Napoli - Press Kit.pdf" download="PRESSKIT 2026.pdf" class="button">DOWNLOAD PRESSKIT</a>
-  </section>
-  
-<section id="contact">
-  
-   
-    <div class="owl-carousel owl-theme">
-      <div class="item">
-        <iframe width="560" height="315" src="https://www.youtube.com/embed/9M6wusGo7Ro" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-     </div>
-    
-      <div class="item">
-        <iframe width="560" height="315" src="https://www.youtube.com/embed/YKjxgcUdl1k" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-     </div>
-      <div class="item">
-        <iframe width="560" height="315" src="https://www.youtube.com/embed/fO6ht2DAGpE" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-      </div>
-    </div>
-  
-  
-        
-  </section>
-
-
-
-
-  
-   <script type="text/javascript">
-      $('.owl-carousel').owlCarousel({
-        merge:true,
-        loop:true,
-        margin :10,
-        video : true,
-        lazyload :true,
-        center : true 
-        
-
-      })
-
-      function onYouTubeIframeAPIReady() {
-  var player;
-  var videos = $(".youtube-video");
-
-  for (var i = 0; i < videos.length; i++) {
-    var video = $(videos[i]);
-    var videoId = video.data("video-id");
-    player = new YT.Player(video.get(0), {
-      videoId: videoId,
-      playerVars: {
-        autoplay: 0,
-        controls: 1,
-        rel: 0,
-        showinfo: 0
-      },
-      events: {
-        'onReady': onPlayerReady,
-        'onStateChange': onPlayerStateChange
-      }
-    });
-  }
-}
-  </script>
-  
-  
-  
-</body>
-
-</html>
+<body><div class="wrap">
+<header><span>LUCA NAPOLI</span><a href="mailto:booking@lucanapolidj.com">Booking contact</a></header>
+<main>
+<section class="hero" aria-labelledby="artist">
+<div>
+<p class="eyebrow">Techno DJ &amp; Producer / Barcelona</p>
+<h1 id="artist"><span>Luca</span><span>Napoli</span></h1>
+<p class="pitch">Dark and hypnotic techno with a harder, bouncy edge.</p>
+<div class="cta">
+<a class="btn primary" href="https://youtu.be/pesWwnhBoys?t=3720">Watch live at Dune Park</a>
+<a class="btn" href="mailto:booking@lucanapolidj.com">Book Luca</a>
+</div>
+</div>
+<figure class="frame">
+<a class="thumb" href="https://youtu.be/pesWwnhBoys?t=3720" aria-label="Watch Luca Napoli live at Dune Park on YouTube from 1 hour, 2 minutes">
+<img src="https://i.ytimg.com/vi/pesWwnhBoys/maxresdefault.jpg" alt="" width="1280" height="720">
+<span class="play" aria-hidden="true">▶</span>
+</a>
+<figcaption><span>Live at Dune Park / Buenos Aires</span><span>Start at 1:02:00</span></figcaption>
+</figure>
+</section>
+<div class="proof">Selected labels · Autektone / Set About / Volta</div>
+</main>
+<footer><span>Barcelona, Spain</span><a href="https://www.instagram.com/lucanapolidj/">Instagram</a></footer>
+</div></body></html>
