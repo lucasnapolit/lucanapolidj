@@ -7,7 +7,7 @@
 <meta name="description" content="Luca Napoli, Barcelona-based techno DJ and producer. Watch him live at Dune Park and get in touch for bookings.">
 <style>
 *{box-sizing:border-box}
-:root{color-scheme:dark;--bg:#101012;--ink:#f6f5f2;--muted:#c0bdb9;--signal:#ddff55}
+:root{color-scheme:dark;--bg:#101012;--ink:#f6f5f2;--muted:#c0bdb9;--signal:#f6f5f2}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
 a{color:inherit}a:focus-visible{outline:2px solid var(--signal);outline-offset:5px}
 .wrap{width:min(1360px,100%);margin:auto;padding-inline:clamp(20px,5vw,76px)}
@@ -19,7 +19,7 @@ h1 span{display:block}
 .eyebrow{font-size:.72rem;text-transform:uppercase;letter-spacing:.15em;font-weight:750;color:var(--signal);margin:0 0 18px}
 .pitch{font-size:clamp(1.05rem,2.1vw,1.55rem);max-width:26ch;margin:0 0 22px}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 15px;border:1px solid #777476;text-decoration:none;font-weight:750}
+.btn{display:inline-flex;justify-content:center;gap:10px;overflow-wrap:anywhere;align-items:center;min-height:48px;padding:10px 15px;border:1px solid #777476;text-decoration:none;font-weight:750}
 .btn.primary{background:var(--signal);border-color:var(--signal);color:#141508}
 .btn:hover{box-shadow:0 0 0 2px var(--ink)}
 .frame{margin:0;min-width:0}
@@ -31,20 +31,28 @@ figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:3px 12p
 .proof{border-top:1px solid #373639;padding:19px 0;color:var(--muted);font-size:.82rem}
 footer{border-top:1px solid #373639;flex-wrap:wrap}
 @media(max-width:720px){.hero{grid-template-columns:1fr;padding-block:28px;gap:22px}h1{font-size:clamp(3.35rem,15.2vw,6.6rem);margin-bottom:16px}.eyebrow{margin-bottom:12px}.pitch{margin-bottom:17px}.thumb{aspect-ratio:16/9}header,footer{padding-block:15px}}
+header a,footer a{display:flex;align-items:center;min-height:44px}
+@media(max-width:720px){
+  header,footer{padding-block:5px}
+  .hero{grid-template-columns:minmax(0,1fr);padding-block:20px}
+  .cta{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+  .btn{padding-inline:8px;font-size:clamp(.875rem,4.2vw,1rem)}
+  .thumb{min-height:0}
+}
 @media(prefers-reduced-motion:reduce){.thumb img{transition:none}}
 </style>
 </head>
 <body><div class="wrap">
-<header><span>LUCA NAPOLI</span><a href="mailto:booking@lucanapolidj.com">Booking contact</a></header>
+<header><span>LUCA NAPOLI</span><a href="mailto:booking@lucanapolidj.com">Booking</a></header>
 <main>
 <section class="hero" aria-labelledby="artist">
 <div>
 <p class="eyebrow">Techno DJ &amp; Producer / Barcelona</p>
 <h1 id="artist"><span>Luca</span><span>Napoli</span></h1>
-<p class="pitch">Dark and hypnotic techno with a harder, bouncy edge.</p>
+<p class="pitch">Raw, hypnotic techno with a dark groove.</p>
 <div class="cta">
-<a class="btn primary" href="https://youtu.be/pesWwnhBoys?t=3720">Watch live at Dune Park</a>
-<a class="btn" href="mailto:booking@lucanapolidj.com">Book Luca</a>
+<a class="btn primary" href="https://youtu.be/pesWwnhBoys?t=3720"><span aria-hidden="true">▶</span> Dune Park DJ set</a>
+<a class="btn" href="mailto:booking@lucanapolidj.com">booking@lucanapolidj.com</a>
 </div>
 </div>
 <figure class="frame">
