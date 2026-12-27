@@ -36,9 +36,16 @@ h1 span{display:block}
 .thumb::after{content:"YOUTUBE";position:absolute;right:12px;bottom:12px;letter-spacing:.14em;font:600 11px/1.5 system-ui;background:#080808cc;padding:4px 8px;color:white}
 .play{z-index:1;display:grid;place-items:center;border:1px solid #fff;width:56px;height:56px;border-radius:50%;background:#0008;color:#fff;font-size:1.2rem}
 figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:3px 12px;color:var(--muted);font-size:.74rem;letter-spacing:.055em;padding-top:10px}
+.records{border-top:1px solid #444;padding:24px 0}
+.records h2{margin:0 0 16px;font-size:clamp(1.45rem,3vw,2.4rem);line-height:1.15;letter-spacing:-.04em}
+.records a{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;min-height:48px;padding:14px 0;border-top:1px solid #393939;text-decoration:none}
+.records strong{display:block;font-size:1.12rem}
+.records small{color:var(--muted);font-size:.875rem}
+.records span{display:inline-flex;align-items:center;gap:8px;font-size:.875rem}
+.records a:is(:hover,:focus-visible) span{text-decoration:underline;text-underline-offset:4px}
 .proof{border-top:1px solid #373639;padding:19px 0;color:var(--muted);font-size:.82rem}
 footer{border-top:1px solid #373639;flex-wrap:wrap}
-@media(max-width:720px){.hero{grid-template-columns:1fr;padding-block:28px;gap:22px}h1{font-size:clamp(3.35rem,15.2vw,6.6rem);margin-bottom:16px}.eyebrow{margin-bottom:12px}.pitch{margin-bottom:17px}.thumb{aspect-ratio:16/9}header,footer{padding-block:15px}}
+@media(max-width:720px){.hero{grid-template-columns:1fr;padding-block:28px;gap:22px}h1{font-size:min(24vw,clamp(3.35rem,15.2vw,6.6rem));margin-bottom:16px}.eyebrow{margin-bottom:12px}.pitch{margin-bottom:17px}.thumb{aspect-ratio:16/9}header,footer{padding-block:15px}}
 header a,footer a{display:flex;align-items:center;min-height:44px}
 @media(max-width:720px){
   header,footer{padding-block:5px}
@@ -76,6 +83,21 @@ header a,footer a{display:flex;align-items:center;min-height:44px}
 </a>
 <figcaption><span>Live at Dune Park / Buenos Aires</span><span>Start at 1:02:00</span></figcaption>
 </figure>
+</section>
+<section class="records" aria-labelledby="releases">
+<h2 id="releases">Selected releases</h2>
+<a href="https://music.apple.com/us/album/warrior-single/6777054012">
+<div><strong>Warrior</strong><small>Luca Napoli · 2026</small></div>
+<span>Apple Music <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M3 3h10v10"/></svg></span>
+</a>
+<a href="https://music.apple.com/us/album/emergency-single/1817352540">
+<div><strong>Emergency</strong><small>Luca Napoli · 2025</small></div>
+<span>Apple Music <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M3 3h10v10"/></svg></span>
+</a>
+<a href="https://music.apple.com/us/album/addiction-single/1807742112">
+<div><strong>Addiction</strong><small>Melgazzo &amp; Luca Napoli · 2025</small></div>
+<span>Apple Music <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M3 3h10v10"/></svg></span>
+</a>
 </section>
 <div class="proof">Selected labels · Autektone / Set About / Volta</div>
 </main>
