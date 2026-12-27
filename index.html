@@ -14,7 +14,7 @@ a{color:inherit}a:focus-visible,button:focus-visible{outline:2px solid var(--sig
 header,footer{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-block:22px;font-size:.73rem;letter-spacing:.13em;text-transform:uppercase}
 header a,footer a{text-underline-offset:4px}header{border-bottom:1px solid #373639}
 .hero{display:grid;grid-template-columns: minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:clamp(24px,6vw,92px);padding-block:clamp(32px,8vh,105px)}
-h1{font-size:clamp(4rem,9.8vw,9rem);line-height:.83;letter-spacing:-.088em;margin:0 0 24px;text-transform:uppercase;font-weight:900}
+h1{font-size:clamp(4rem,9.8vw,9rem);line-height:.83;letter-spacing:-.058em;margin:0 0 24px;text-transform:uppercase;font-weight:900}
 h1 span{display:block}
 .eyebrow{font-size:.72rem;text-transform:uppercase;letter-spacing:.15em;font-weight:750;color:var(--signal);margin:0 0 18px}
 .pitch{font-size:clamp(1.05rem,2.1vw,1.55rem);max-width:26ch;margin:0 0 22px}
@@ -29,9 +29,11 @@ h1 span{display:block}
 .copy:hover{background:#333}
 .booking [role=status]:not(:empty){position:absolute;right:0;top:100%;padding:5px 10px;background:var(--ink);color:var(--bg);font-size:.875rem;z-index:2}
 .frame{margin:0;min-width:0}
-.thumb{position:relative;display:grid;min-height:185px;aspect-ratio:16/10;place-items:center;overflow:hidden;background:linear-gradient(125deg,#2c2d27,#161917);border:1px solid #535052;text-decoration:none}
-.thumb img{position:absolute;width:100%;height:100%;object-fit:cover;filter:grayscale(100%) brightness(.72);transition:filter .25s}
-.thumb:hover img{filter:grayscale(50%) brightness(.9)}
+.thumb{position:relative;display:grid;min-height:185px;aspect-ratio:16/10;place-items:center;overflow:hidden;background:radial-gradient(circle,#111 12%,transparent 55%,#090909 95%),repeating-radial-gradient(circle,#181818 0 3px,#424242 4px,#141414 5px 7px),#141414;border:1px solid #535052;text-decoration:none}
+.thumb img{position:absolute;opacity:0;width:100%;height:100%;object-fit:cover;filter:grayscale(100%) brightness(.72);transition:filter .25s}
+.thumb img.ready{opacity:1}
+.thumb:is(:hover,:focus-visible) img{filter:grayscale(100%) brightness(.9)}
+.thumb::after{content:"YOUTUBE";position:absolute;right:12px;bottom:12px;letter-spacing:.14em;font:600 11px/1.5 system-ui;background:#080808cc;padding:4px 8px;color:white}
 .play{z-index:1;display:grid;place-items:center;border:1px solid #fff;width:56px;height:56px;border-radius:50%;background:#0008;color:#fff;font-size:1.2rem}
 figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:3px 12px;color:var(--muted);font-size:.74rem;letter-spacing:.055em;padding-top:10px}
 .proof{border-top:1px solid #373639;padding:19px 0;color:var(--muted);font-size:.82rem}
@@ -57,7 +59,7 @@ header a,footer a{display:flex;align-items:center;min-height:44px}
 <h1 id="artist"><span>Luca</span><span>Napoli</span></h1>
 <p class="pitch">Raw, hypnotic techno with a dark groove.</p>
 <div class="cta">
-<a class="btn primary" href="https://youtu.be/pesWwnhBoys?t=3720"><span aria-hidden="true">▶</span> Dune Park DJ set</a>
+<a class="btn primary" href="https://youtu.be/pesWwnhBoys?t=3720"><span aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3 1L15 8 3 15Z"/></svg></span> Dune Park DJ set</a>
 <div class="booking">
 <a class="btn" href="mailto:booking@lucanapolidj.com">booking@lucanapolidj.com</a>
 <button type="button" class="copy" aria-label="Copy booking email" title="Copy booking email" hidden>
@@ -70,7 +72,7 @@ header a,footer a{display:flex;align-items:center;min-height:44px}
 <figure class="frame">
 <a class="thumb" href="https://youtu.be/pesWwnhBoys?t=3720" aria-label="Watch Luca Napoli live at Dune Park on YouTube from 1 hour, 2 minutes">
 <img src="https://i.ytimg.com/vi/pesWwnhBoys/maxresdefault.jpg" alt="" width="1280" height="720">
-<span class="play" aria-hidden="true">▶</span>
+<span class="play" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3 1L15 8 3 15Z"/></svg></span>
 </a>
 <figcaption><span>Live at Dune Park / Buenos Aires</span><span>Start at 1:02:00</span></figcaption>
 </figure>
@@ -79,6 +81,18 @@ header a,footer a{display:flex;align-items:center;min-height:44px}
 </main>
 <footer><span>Barcelona, Spain</span><a href="https://www.instagram.com/lucanapolidj/">Instagram</a></footer>
 </div><script>
+const poster = document.querySelector('.thumb img');
+function showPoster() {
+  if (poster.naturalWidth >= 320) {
+    poster.classList.add('ready');
+  } else if (poster.src.endsWith('/maxresdefault.jpg')) {
+    poster.src = poster.src.replace('maxresdefault.jpg', 'hqdefault.jpg');
+  }
+}
+poster.addEventListener('load', showPoster);
+poster.addEventListener('error', showPoster);
+if (poster.complete) showPoster();
+
 if (navigator.clipboard?.writeText) {
   const button = document.querySelector('.copy');
   const email = document.querySelector('.booking a');
