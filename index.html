@@ -9,7 +9,7 @@
 *{box-sizing:border-box}
 :root{color-scheme:dark;--bg:#101012;--ink:#f6f5f2;--muted:#c0bdb9;--signal:#f6f5f2}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
-a{color:inherit}a:focus-visible{outline:2px solid var(--signal);outline-offset:5px}
+a{color:inherit}a:focus-visible,button:focus-visible{outline:2px solid var(--signal);outline-offset:5px}
 .wrap{width:min(1360px,100%);margin:auto;padding-inline:clamp(20px,5vw,76px)}
 header,footer{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-block:22px;font-size:.73rem;letter-spacing:.13em;text-transform:uppercase}
 header a,footer a{text-underline-offset:4px}header{border-bottom:1px solid #373639}
@@ -22,6 +22,12 @@ h1 span{display:block}
 .btn{display:inline-flex;justify-content:center;gap:10px;overflow-wrap:anywhere;align-items:center;min-height:48px;padding:10px 15px;border:1px solid #777476;text-decoration:none;font-weight:750}
 .btn.primary{background:var(--signal);border-color:var(--signal);color:#141508}
 .btn:hover{box-shadow:0 0 0 2px var(--ink)}
+.booking{display:flex;min-width:0;max-width:100%;position:relative}
+.booking a{flex:auto;min-width:0;user-select:all}
+.copy{background:transparent;color:inherit;border:1px solid #777476;border-left:0;min-width:48px;cursor:pointer}
+.copy svg{display:block;margin:auto}
+.copy:hover{background:#333}
+.booking [role=status]:not(:empty){position:absolute;right:0;top:100%;padding:5px 10px;background:var(--ink);color:var(--bg);font-size:.875rem;z-index:2}
 .frame{margin:0;min-width:0}
 .thumb{position:relative;display:grid;min-height:185px;aspect-ratio:16/10;place-items:center;overflow:hidden;background:linear-gradient(125deg,#2c2d27,#161917);border:1px solid #535052;text-decoration:none}
 .thumb img{position:absolute;width:100%;height:100%;object-fit:cover;filter:grayscale(100%) brightness(.72);transition:filter .25s}
@@ -52,7 +58,13 @@ header a,footer a{display:flex;align-items:center;min-height:44px}
 <p class="pitch">Raw, hypnotic techno with a dark groove.</p>
 <div class="cta">
 <a class="btn primary" href="https://youtu.be/pesWwnhBoys?t=3720"><span aria-hidden="true">▶</span> Dune Park DJ set</a>
+<div class="booking">
 <a class="btn" href="mailto:booking@lucanapolidj.com">booking@lucanapolidj.com</a>
+<button type="button" class="copy" aria-label="Copy booking email" title="Copy booking email" hidden>
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>
+</button>
+<span role="status"></span>
+</div>
 </div>
 </div>
 <figure class="frame">
@@ -66,4 +78,25 @@ header a,footer a{display:flex;align-items:center;min-height:44px}
 <div class="proof">Selected labels · Autektone / Set About / Volta</div>
 </main>
 <footer><span>Barcelona, Spain</span><a href="https://www.instagram.com/lucanapolidj/">Instagram</a></footer>
-</div></body></html>
+</div><script>
+if (navigator.clipboard?.writeText) {
+  const button = document.querySelector('.copy');
+  const email = document.querySelector('.booking a');
+  const feedback = document.querySelector('.booking [role=status]');
+  let timer;
+  button.hidden = false;
+  button.addEventListener('click', async () => {
+    clearTimeout(timer);
+    try {
+      await navigator.clipboard.writeText(email.textContent.trim());
+      feedback.textContent = 'Email copied';
+    } catch {
+      const selection = window.getSelection();
+      selection.selectAllChildren(email);
+      feedback.textContent = 'Copy manually or tap the email';
+    }
+    timer = setTimeout(() => { feedback.textContent = ''; }, 3500);
+  });
+}
+</script>
+</body></html>
