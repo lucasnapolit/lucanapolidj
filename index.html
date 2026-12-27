@@ -12,7 +12,11 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans
 a{color:inherit}a:focus-visible,button:focus-visible{outline:2px solid var(--signal);outline-offset:5px}
 .wrap{width:min(1360px,100%);margin:auto;padding-inline:clamp(20px,5vw,76px)}
 header,footer{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-block:22px;font-size:.73rem;letter-spacing:.13em;text-transform:uppercase}
-header a,footer a{text-underline-offset:4px}header{border-bottom:1px solid #373639}
+header a,footer a{text-underline-offset:4px}header,header nav{flex-wrap:wrap}
+header nav{display:flex;gap:4px 20px;align-items:center}
+#releases{scroll-margin-top:24px}
+#releases:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+header{border-bottom:1px solid #373639}
 .hero{display:grid;grid-template-columns: minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:clamp(24px,6vw,92px);padding-block:clamp(32px,8vh,105px)}
 h1{font-size:clamp(4rem,9.8vw,9rem);line-height:.83;letter-spacing:-.058em;margin:0 0 24px;text-transform:uppercase;font-weight:900}
 h1 span{display:block}
@@ -58,7 +62,7 @@ header a,footer a{display:flex;align-items:center;min-height:44px}
 </style>
 </head>
 <body><div class="wrap">
-<header><span>LUCA NAPOLI</span><a href="mailto:booking@lucanapolidj.com">Booking</a></header>
+<header><span>LUCA NAPOLI</span><nav aria-label="Main"><a href="#releases">Music</a><a href="mailto:booking@lucanapolidj.com">Booking</a></nav></header>
 <main>
 <section class="hero" aria-labelledby="artist">
 <div>
@@ -85,7 +89,7 @@ header a,footer a{display:flex;align-items:center;min-height:44px}
 </figure>
 </section>
 <section class="records" aria-labelledby="releases">
-<h2 id="releases">Selected releases</h2>
+<h2 id="releases" tabindex="-1">Selected releases</h2>
 <a href="https://music.apple.com/us/album/warrior-single/6777054012">
 <div><strong>Warrior</strong><small>Luca Napoli · 2026</small></div>
 <span>Apple Music <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M3 3h10v10"/></svg></span>
@@ -101,7 +105,7 @@ header a,footer a{display:flex;align-items:center;min-height:44px}
 </section>
 <div class="proof">Selected labels · Autektone / Set About / Volta</div>
 </main>
-<footer><span>Barcelona, Spain</span><a href="https://www.instagram.com/lucanapolidj/">Instagram</a></footer>
+<footer><span>Barcelona, Spain</span><a href="mailto:booking@lucanapolidj.com?subject=Luca%20Napoli%20press%20kit%20request">Request press kit</a><a href="https://www.instagram.com/lucanapolidj/">Instagram</a></footer>
 </div><script>
 const poster = document.querySelector('.thumb img');
 function showPoster() {
