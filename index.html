@@ -39,7 +39,10 @@ h1 span{display:block}
 .thumb:is(:hover,:focus-visible) img{filter:grayscale(100%) brightness(.9)}
 .thumb::after{content:"YOUTUBE";position:absolute;right:12px;bottom:12px;letter-spacing:.14em;font:600 11px/1.5 system-ui;background:#080808cc;padding:4px 8px;color:white}
 .play{z-index:1;display:grid;place-items:center;border:1px solid #fff;width:56px;height:56px;border-radius:50%;background:#0008;color:#fff;font-size:1.2rem}
-figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:3px 12px;color:var(--muted);font-size:.74rem;letter-spacing:.055em;padding-top:10px}
+figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 12px;color:var(--muted);font-size:.875rem;padding-top:8px}
+figcaption a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);text-underline-offset:4px}
+.cue{font-variant-numeric:tabular-nums;font-weight:500;white-space:nowrap}
+@media print{.cue{display:none}}
 .records{border-top:1px solid #444;padding:24px 0}
 .records h2,.press h2{margin:0 0 16px;font-size:clamp(1.45rem,3vw,2.4rem);line-height:1.15;letter-spacing:-.04em}
 .records a{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;min-height:48px;padding:14px 0;border-top:1px solid #393939;text-decoration:none}
@@ -110,7 +113,7 @@ header a,footer a{display:flex;align-items:center;min-height:44px}
 <h1 id="artist"><span>Luca</span><span>Napoli</span></h1>
 <p class="pitch">Raw, hypnotic techno with a dark groove.</p>
 <div class="cta">
-<a class="btn primary" href="https://youtu.be/pesWwnhBoys?t=3720"><span aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3 1L15 8 3 15Z"/></svg></span> Dune Park DJ set</a>
+<a class="btn primary" aria-label="Dune Park DJ set on YouTube from 1:02:00" href="https://youtu.be/pesWwnhBoys?t=3720"><span aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3 1L15 8 3 15Z"/></svg></span> Dune Park<span class="cue">· 1:02:00</span></a>
 <div class="booking">
 <a class="btn" href="mailto:booking@lucanapolidj.com">booking@lucanapolidj.com</a>
 <button type="button" class="copy" aria-label="Copy booking email" title="Copy booking email" hidden>
@@ -125,7 +128,7 @@ header a,footer a{display:flex;align-items:center;min-height:44px}
 <img src="https://i.ytimg.com/vi/pesWwnhBoys/maxresdefault.jpg" alt="" width="1280" height="720">
 <span class="play" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3 1L15 8 3 15Z"/></svg></span>
 </a>
-<figcaption><span>Live at Dune Park / Buenos Aires</span><span>Start at 1:02:00</span></figcaption>
+<figcaption><span>Live at Dune Park / Buenos Aires</span><a href="https://youtu.be/pesWwnhBoys" aria-label="Watch from start of the Dune Park video on YouTube">Watch from start</a></figcaption>
 </figure>
 </section>
 <section class="records" aria-labelledby="releases">
