@@ -14,8 +14,8 @@ a{color:inherit}a:focus-visible,button:focus-visible{outline:2px solid var(--sig
 header,footer{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-block:22px;font-size:.73rem;letter-spacing:.13em;text-transform:uppercase}
 header a,footer a{text-underline-offset:4px}header,header nav{flex-wrap:wrap}
 header nav{display:flex;gap:4px 20px;align-items:center}
-#releases{scroll-margin-top:24px}
-#releases:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+#releases,#press{scroll-margin-top:24px}
+#releases:focus-visible,#press:focus-visible{outline:2px solid currentColor;outline-offset:4px}
 header{border-bottom:1px solid #373639}
 .hero{display:grid;grid-template-columns: minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:clamp(24px,6vw,92px);padding-block:clamp(32px,8vh,105px)}
 h1{font-size:clamp(4rem,9.8vw,9rem);font-size:min(12cqi,clamp(4rem,9.8vw,9rem));line-height:.83;letter-spacing:-.058em;margin:0 0 24px;text-transform:uppercase;font-weight:900}
@@ -68,11 +68,15 @@ header a,footer a{display:flex;align-items:center;min-height:44px}
   .hero{grid-template-columns:minmax(0,1fr)}
   h1{font-size:min(25cqi,clamp(3.35rem,15.2vw,6.6rem))}
 }
+@container (max-width:22rem){
+  header>span{display:none}
+  header nav{width:100%;justify-content:space-between}
+}
 @media(prefers-reduced-motion:reduce){.thumb img{transition:none}}
 </style>
 </head>
 <body><div class="wrap">
-<header><span>LUCA NAPOLI</span><nav aria-label="Main"><a href="#releases">Music</a><a href="mailto:booking@lucanapolidj.com">Booking</a></nav></header>
+<header><span>LUCA NAPOLI</span><nav aria-label="Main"><a href="#releases">Music</a><a href="#press">Press</a><a href="mailto:booking@lucanapolidj.com">Booking</a></nav></header>
 <main>
 <section class="hero" aria-labelledby="artist">
 <div>
@@ -113,7 +117,7 @@ header a,footer a{display:flex;align-items:center;min-height:44px}
 <span>Apple Music <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M3 3h10v10"/></svg></span>
 </a>
 </section>
-<section class="press" id="press" aria-labelledby="press-title">
+<section class="press" id="press" tabindex="-1" aria-labelledby="press-title">
 <h2 id="press-title">Press</h2>
 <p id="bio">Luca Napoli is a techno DJ and producer from Miramar, Argentina, based in Barcelona. He started out playing guitar and singing in the metal scene. His DJ sets move from hypnotic loops and dark grooves into raw techno, weaving in his own productions. His releases include music on Autektone, Set About and Volta.</p>
 <div class="press-actions">
