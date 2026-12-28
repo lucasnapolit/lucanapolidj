@@ -73,6 +73,32 @@ header a,footer a{display:flex;align-items:center;min-height:44px}
   header nav{width:100%;justify-content:space-between}
 }
 @media(prefers-reduced-motion:reduce){.thumb img{transition:none}}
+@page{margin:16mm}
+@media print{
+  :root{color-scheme:light;--bg:white;--ink:black;--signal:black;--muted:#444}
+  body{font:11pt/1.45 system-ui,sans-serif}
+  .wrap{padding:0;container-type:normal}
+  header,.frame,.copy,.press-actions,footer a[href="#press"],.primary svg{display:none}
+  main{display:flex;flex-direction:column}
+  .hero{display:block;padding:0 0 16pt}
+  h1{font-size:48pt;line-height:1;margin:0 0 8pt}
+  h1 span{display:inline}
+  h1 span+span::before{content:" "}
+  .eyebrow,.pitch{margin:0 0 8pt;max-width:none}
+  .pitch{font-size:14pt}
+  .cta{display:flex;gap:6pt 20pt}
+  .btn,.btn.primary{border:0;background:white;color:black;padding:0;min-height:0;font-size:11pt;text-decoration:underline}
+  .press{order:1}
+  .records{order:2}
+  .press,.records{padding:15pt 0;break-inside:avoid}
+  .press p{max-width:none;margin:0}
+  .records h2,.press h2{font-size:18pt;margin-bottom:8pt}
+  .records a{min-height:0;padding:7pt 0}
+  .records strong{font-size:12pt}
+  footer{padding:8pt 0}
+  footer a{min-height:0}
+  footer a::after{content:" / @lucanapolidj";white-space:pre}
+}
 </style>
 </head>
 <body><div class="wrap">
@@ -123,12 +149,19 @@ header a,footer a{display:flex;align-items:center;min-height:44px}
 <div class="press-actions">
 <button type="button" class="copy-bio" hidden>Copy bio</button>
 <a href="mailto:booking@lucanapolidj.com?subject=Luca%20Napoli%20press%20kit%20request">Request press kit</a>
+<button type="button" class="print-sheet" hidden>Print artist sheet</button>
 <span role="status"></span>
 </div>
 </section>
 </main>
 <footer><span>Barcelona, Spain</span><a href="#press">Press</a><a href="https://www.instagram.com/lucanapolidj/">Instagram</a></footer>
 </div><script>
+if (typeof window.print === 'function') {
+  const printSheet = document.querySelector('.print-sheet');
+  printSheet.hidden = false;
+  printSheet.addEventListener('click', () => window.print());
+}
+
 const poster = document.querySelector('.thumb img');
 function showPoster() {
   if (poster.naturalWidth >= 320) {
