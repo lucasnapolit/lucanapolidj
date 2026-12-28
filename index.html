@@ -21,6 +21,16 @@ dialog{background:#121212;color:white;border:var(--line);padding:22px;width:min(
 @media(max-width:640px){
 header{height:58px}header img{height:56px}nav{font-size:11px;gap:3.3vw;letter-spacing:0}.hero{padding-top:clamp(202px,34svh,310px)}.photo{width:100%;height:86%;object-position:50% 20%}.hero:after{background:linear-gradient(0deg,black 14%,#000a 42%,transparent 68%),linear-gradient(90deg,#0006,transparent 70%)}.tag{font-size:10px;display:none}h1{font-size:23vw;margin:16px 0 16px -.06em}.pitch{margin-bottom:16px}.actions,.play{width:100%}.contact{align-self:center}.split{grid-template-columns:100%}.split img{max-height:240px}section:not(.hero),footer{padding:24px var(--pad) 30px}.tools{gap:5px}.tools button,.tools .arrow{width:38px;padding:0;font-size:19px}.tools button:first-child{width:50px;font-size:11px}.row{gap:4px;margin-bottom:16px}h2{font-size:7vw}sup{margin-left:5px;font-size:10px}#rack{grid-auto-columns:44%;gap:12px}#rack.all{grid-template-columns:repeat(2,1fr)}.bottom,footer{gap:10px;flex-wrap:wrap}.bottom{justify-content:space-between;font-size:11px}footer{flex-direction:column}dialog{padding:12px}}
 @media print{body{color:black;background:white}header,.photo,.hero:after,.copy,.pressActions,#sets,.tools,.bottom,dialog,footer{display:none!important}.hero,section:not(.hero){background:white;padding:16px 0}h1{font-size:72px}h2{font-size:24px}.play{padding:0}.actions{display:block}#rack,#rack.all{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.record:nth-child(n+5),.art:after{display:none}.record small{color:black}.split{display:block}#bio{font-size:15px}}
+#releaseNav{display:flex;align-items:center;justify-content:space-between;border-top:var(--line);margin:0 0 12px;padding-top:10px}
+#releaseNav button{font: bold 12px monospace;text-transform:uppercase;width:auto;min-width:44px;padding:0 10px;border:var(--line)}
+#releaseNav button:hover{background:white;color:black;text-decoration:none}
+#position{color:#ccc;letter-spacing:.06em}
+dialog h3{min-width:0;overflow-wrap:anywhere;letter-spacing:-.03em}
+dialog .row button{flex:none}
+dialog .row img{aspect-ratio:1;object-fit:cover}
+dialog .bottom{margin-top:8px;gap:4px 16px}
+@media(max-width:500px){dialog h3{font-size:20px}dialog .row img{width:60px}#releaseNav button{padding:0 6px}}
+@media(prefers-reduced-motion:no-preference){dialog[open] .row img{animation:coverIn .2s ease-out}@keyframes coverIn{from{opacity:.5;transform:translateX(-4px)}}}
 </style></head>
 <body>
 <header><img src="Isotipo.png" alt="Luca Napoli"><nav aria-label="Main"><a href="#releases">Music</a><a href="#sets">Sets</a><a href="#press">Press</a><a href="mailto:booking@lucanapolidj.com">Booking ↗</a></nav></header>
@@ -43,7 +53,11 @@ header{height:58px}header img{height:56px}nav{font-size:11px;gap:3.3vw;letter-sp
 <section class="split" id="press"><div><h2>Press</h2><a class="mono" href="mailto:booking@lucanapolidj.com?subject=Luca%20Napoli%20press%20kit%20request">Request press kit ↗</a></div>
 <div><p id="bio">Luca Napoli is a techno DJ and producer from Miramar, Argentina, based in Barcelona. He started out playing guitar and singing in the metal scene. His DJ sets move from hypnotic loops and dark grooves into raw techno, weaving in his own productions. His releases include music on Autektone, Set About and Volta.</p><div class="pressActions"><button class="outline" data-copy="bio">Copy bio</button><button class="outline" onclick="window.print()">Print artist sheet</button></div></div></section>
 </main><footer><a href="mailto:booking@lucanapolidj.com">booking@lucanapolidj.com</a><a href="https://www.instagram.com/lucanapolidj/">Instagram ↗</a></footer>
-<dialog aria-labelledby="selected"><div class="row"><img alt="" hidden><h3 id="selected"></h3><button aria-label="Close player">×</button></div><div id="player"></div><div id="links" class="bottom mono"></div></dialog>
+<dialog aria-labelledby="selected"><div class="row"><img alt="" hidden><h3 aria-live="polite" aria-atomic="true" id="selected"></h3><button aria-label="Close player">×</button></div><div id="releaseNav" role="group" aria-label="Browse releases" hidden>
+<button id="previous" aria-label="Previous release">← Prev</button>
+<span class="mono" id="position"></span>
+<button id="next" aria-label="Next release">Next →</button>
+</div><div id="player"></div><div id="links" class="bottom mono"></div></dialog>
 <script>
 const records=[
   {
@@ -263,12 +277,39 @@ function listen(title,src,links,cover,height=352){
    a.href=url;a.textContent='Open '+name+' ↗';a.target='_blank';a.rel='noopener';
    $('#links').append(a);
  }
- modal.showModal();
+ if(!modal.open) modal.showModal();
 }
 $('dialog button').onclick=()=>modal.close();
-modal.onclose=()=>$('#player').replaceChildren();
+let current=-1;
+function selectRelease(index){
+ current=(index+records.length)%records.length;
+ const {title,cover,spotify,apple}=records[current];
+ $('#releaseNav').hidden=false;
+ $('#position').textContent=String(current+1).padStart(2,'0')+' / '+records.length;
+ const src=spotify?spotify.replace('.com/','.com/embed/')+'?theme=0':apple.replace('music.apple','embed.music.apple');
+ listen(title,src,{Spotify:spotify,'Apple Music':apple},cover,spotify?352:300);
+}
+$('#previous').onclick=()=>selectRelease(current-1);
+$('#next').onclick=()=>selectRelease(current+1);
+modal.addEventListener('keydown',e=>{
+ if(current<0 || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.repeat) return;
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+  e.preventDefault();
+  selectRelease(current+(e.key==='ArrowLeft'?-1:1));
+ }
+});
+modal.onclose=()=>{
+ $('#player').replaceChildren();
+ $('#releaseNav').hidden=true;
+ if(current>=0){
+  const card=rack.children[current];
+  card.focus({preventScroll:true});
+  card.scrollIntoView({block:'nearest',inline:'nearest'});
+  current=-1;
+ }
+};
 $('#total').textContent=String(records.length).padStart(2,'0');
-records.forEach(({title,artist,cover,year,spotify,apple},i)=>{
+records.forEach(({title,artist,cover,year},i)=>{
  const b=document.createElement('button');
  b.className='record';b.setAttribute('aria-haspopup','dialog');
  b.innerHTML='<span class="art"><img alt=""></span><strong></strong><small></small>';
@@ -277,7 +318,7 @@ records.forEach(({title,artist,cover,year,spotify,apple},i)=>{
  img.src=cover;
  b.querySelector('strong').textContent=title;
  b.querySelector('small').textContent=[year,artist].filter(Boolean).join(' / ');
- b.onclick=()=>listen(title,spotify?spotify.replace('.com/','.com/embed/')+'?theme=0':apple.replace('music.apple','embed.music.apple'),{Spotify:spotify,'Apple Music':apple},cover,spotify?352:300);
+ b.onclick=()=>selectRelease(i);
  rack.append(b);
 });
 const arrows=document.querySelectorAll('.arrow');
