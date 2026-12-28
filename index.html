@@ -41,13 +41,18 @@ h1 span{display:block}
 .play{z-index:1;display:grid;place-items:center;border:1px solid #fff;width:56px;height:56px;border-radius:50%;background:#0008;color:#fff;font-size:1.2rem}
 figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:3px 12px;color:var(--muted);font-size:.74rem;letter-spacing:.055em;padding-top:10px}
 .records{border-top:1px solid #444;padding:24px 0}
-.records h2{margin:0 0 16px;font-size:clamp(1.45rem,3vw,2.4rem);line-height:1.15;letter-spacing:-.04em}
+.records h2,.press h2{margin:0 0 16px;font-size:clamp(1.45rem,3vw,2.4rem);line-height:1.15;letter-spacing:-.04em}
 .records a{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;min-height:48px;padding:14px 0;border-top:1px solid #393939;text-decoration:none}
 .records strong{display:block;font-size:1.12rem}
 .records small{color:var(--muted);font-size:.875rem}
 .records span{display:inline-flex;align-items:center;gap:8px;font-size:.875rem}
 .records a:is(:hover,:focus-visible) span{text-decoration:underline;text-underline-offset:4px}
-.proof{border-top:1px solid #373639;padding:19px 0;color:var(--muted);font-size:.82rem}
+.press{padding:24px 0;border-top:1px solid #444}
+.press p{max-width:65ch;line-height:1.6}
+.press-actions{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+.press-actions button{background:transparent;color:inherit;font:inherit;border:1px solid #888;min-height:44px;padding:8px 16px;cursor:pointer}
+.press-actions button:hover{background:#333}
+.press-actions a{display:flex;align-items:center;min-height:44px;text-underline-offset:4px}
 footer{border-top:1px solid #373639;flex-wrap:wrap}
 @media(max-width:720px){.hero{grid-template-columns:1fr;padding-block:28px;gap:22px}h1{font-size:min(24vw,clamp(3.35rem,15.2vw,6.6rem));margin-bottom:16px}.eyebrow{margin-bottom:12px}.pitch{margin-bottom:17px}.thumb{aspect-ratio:16/9}header,footer{padding-block:15px}}
 header a,footer a{display:flex;align-items:center;min-height:44px}
@@ -108,9 +113,17 @@ header a,footer a{display:flex;align-items:center;min-height:44px}
 <span>Apple Music <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M3 3h10v10"/></svg></span>
 </a>
 </section>
-<div class="proof">Selected labels · Autektone / Set About / Volta</div>
+<section class="press" id="press" aria-labelledby="press-title">
+<h2 id="press-title">Press</h2>
+<p id="bio">Luca Napoli is a techno DJ and producer from Miramar, Argentina, based in Barcelona. He started out playing guitar and singing in the metal scene. His DJ sets move from hypnotic loops and dark grooves into raw techno, weaving in his own productions. His releases include music on Autektone, Set About and Volta.</p>
+<div class="press-actions">
+<button type="button" class="copy-bio" hidden>Copy bio</button>
+<a href="mailto:booking@lucanapolidj.com?subject=Luca%20Napoli%20press%20kit%20request">Request press kit</a>
+<span role="status"></span>
+</div>
+</section>
 </main>
-<footer><span>Barcelona, Spain</span><a href="mailto:booking@lucanapolidj.com?subject=Luca%20Napoli%20press%20kit%20request">Request press kit</a><a href="https://www.instagram.com/lucanapolidj/">Instagram</a></footer>
+<footer><span>Barcelona, Spain</span><a href="#press">Press</a><a href="https://www.instagram.com/lucanapolidj/">Instagram</a></footer>
 </div><script>
 const poster = document.querySelector('.thumb img');
 function showPoster() {
@@ -124,24 +137,28 @@ poster.addEventListener('load', showPoster);
 poster.addEventListener('error', showPoster);
 if (poster.complete) showPoster();
 
-if (navigator.clipboard?.writeText) {
-  const button = document.querySelector('.copy');
-  const email = document.querySelector('.booking a');
-  const feedback = document.querySelector('.booking [role=status]');
+function enableCopy(button, source, success, fallback) {
+  const feedback = button.parentElement.querySelector('[role=status]');
   let timer;
   button.hidden = false;
   button.addEventListener('click', async () => {
     clearTimeout(timer);
     try {
-      await navigator.clipboard.writeText(email.textContent.trim());
-      feedback.textContent = 'Email copied';
+      await navigator.clipboard.writeText(source.textContent.trim());
+      feedback.textContent = success;
     } catch {
       const selection = window.getSelection();
-      selection.selectAllChildren(email);
-      feedback.textContent = 'Copy manually or tap the email';
+      selection.selectAllChildren(source);
+      feedback.textContent = fallback;
     }
     timer = setTimeout(() => { feedback.textContent = ''; }, 3500);
   });
+}
+if (navigator.clipboard?.writeText) {
+  enableCopy(document.querySelector('.copy'), document.querySelector('.booking a'),
+    'Email copied', 'Copy manually or tap the email');
+  enableCopy(document.querySelector('.copy-bio'), document.querySelector('#bio'),
+    'Bio copied', 'Select Copy to copy the highlighted bio');
 }
 </script>
 </body></html>
