@@ -76,6 +76,14 @@ dialog .bottom{margin-top:8px;gap:4px 16px}
 <script>
 const records=[
   {
+    "title": "Metal Koto (Extended Mix)",
+    "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/2f/78/f4/2f78f470-d679-d58b-5764-8d2c22d31c78/4065328984520.png/400x400bb.jpg",
+    "year": "2026",
+    "artist": "Alosoul & Luca Napoli",
+    "apple": "https://music.apple.com/us/album/6833447158",
+    "beatport": "https://www.beatport.com/de/release/metal-koto-extended-mix/7707491"
+  },
+  {
     "title": "Flashback",
     "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/fe/d3/7e/fed37e11-8635-d393-ba69-50b62e34aaa3/5063857594776_cover.jpg/400x400bb.jpg",
     "year": "2026",
@@ -156,6 +164,23 @@ const records=[
     "spotify": "https://open.spotify.com/album/0i9hfUZlODRdqt9ZV4btz7"
   },
   {
+    "title": "Move Yourself",
+    "artist": "Luca Napoli",
+    "cover": "https://i.scdn.co/image/ab67616d00001e02c66d0a29ae8d4787d7bcb8e8",
+    "year": "2023",
+    "spotify": "https://open.spotify.com/album/44N8ES8PLRXsf7GYTlNH0F",
+    "apple": "https://music.apple.com/us/album/1684255994"
+  },
+  {
+    "title": "Give Me a Reason (Luca Napoli Remix)",
+    "artist": "Concrete Panther & Luca Napoli",
+    "cover": "https://i.scdn.co/image/ab67616d00001e02641c8515039e0869b189ef99",
+    "year": "2023",
+    "spotify": "https://open.spotify.com/track/1U5tPdtvh3HBLRmNfiDEQq",
+    "album": "https://open.spotify.com/album/3BLhgersgVuVsVGzFAqN0h",
+    "apple": "https://music.apple.com/us/album/give-me-a-reason-single/1680311597?i=1680311600"
+  },
+  {
     "title": "The Heat",
     "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/96/91/86/9691863d-f0b0-a600-334d-ed41740009fe/cover.jpg/400x400bb.jpg",
     "year": "2022",
@@ -202,6 +227,20 @@ const records=[
     "apple": "https://music.apple.com/us/album/1570116206"
   },
   {
+    "title": "Megaton",
+    "artist": "David Sellers & Luca Napoli",
+    "cover": "saywhat.jpg",
+    "year": "2021",
+    "spotify": "https://open.spotify.com/track/1XnvDYK63JKbA32xkpDWCp"
+  },
+  {
+    "title": "Exodia",
+    "artist": "Luca Napoli",
+    "cover": "exodia.jpg",
+    "year": "2021",
+    "spotify": "https://open.spotify.com/track/5mtaszMTD6u2SMkIBSW0SX"
+  },
+  {
     "title": "Blue Velvet EP",
     "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/8f/6f/5b/8f6f5b45-52eb-0241-d6f9-f90fda33d9ed/cover.jpg/400x400bb.jpg",
     "year": "2020",
@@ -236,34 +275,6 @@ const records=[
     "year": "2020",
     "artist": "Luca Napoli",
     "apple": "https://music.apple.com/us/album/1495349437"
-  },
-  {
-    "title": "Move Yourself",
-    "artist": "Luca Napoli",
-    "cover": "https://i.scdn.co/image/ab67616d00001e02c66d0a29ae8d4787d7bcb8e8",
-    "year": "",
-    "spotify": "https://open.spotify.com/album/44N8ES8PLRXsf7GYTlNH0F"
-  },
-  {
-    "title": "Give me a Reason",
-    "artist": "Luca Napoli",
-    "cover": "https://i.scdn.co/image/ab67616d00001e02641c8515039e0869b189ef99",
-    "year": "",
-    "spotify": "https://open.spotify.com/album/3BLhgersgVuVsVGzFAqN0h"
-  },
-  {
-    "title": "Megaton",
-    "artist": "Luca Napoli",
-    "cover": "saywhat.jpg",
-    "year": "",
-    "spotify": "https://open.spotify.com/track/1XnvDYK63JKbA32xkpDWCp"
-  },
-  {
-    "title": "Exodia",
-    "artist": "Luca Napoli",
-    "cover": "exodia.jpg",
-    "year": "",
-    "spotify": "https://open.spotify.com/track/5mtaszMTD6u2SMkIBSW0SX"
   }
 ];
 const sets=[
@@ -298,11 +309,11 @@ $('dialog button').onclick=()=>modal.close();
 let current=-1, matches=records;
 function selectRelease(index){
  current=(index+matches.length)%matches.length;
- const {title,cover,spotify,apple}=matches[current];
+ const {title,cover,spotify,apple,beatport,album}=matches[current];
  $('#releaseNav').hidden=matches.length===1;
  $('#position').textContent=String(current+1).padStart(2,'0')+' / '+matches.length;
  const src=spotify?spotify.replace('.com/','.com/embed/')+'?theme=0':apple.replace('music.apple','embed.music.apple');
- listen(title,src,{Spotify:spotify,'Apple Music':apple},cover,spotify?352:300);
+ listen(title,src,{Spotify:spotify,'Apple Music':apple,Beatport:beatport,'Full album':album},cover,spotify?352:300);
 }
 $('#previous').onclick=()=>selectRelease(current-1);
 $('#next').onclick=()=>selectRelease(current+1);
