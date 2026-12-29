@@ -104,6 +104,24 @@ dialog .bottom{margin-top:8px;gap:4px 16px}
  #press a{order:2;align-self:flex-start;margin-top:4mm}
  #bio{font-size:11pt;line-height:1.45;letter-spacing:normal}
 }
+@media screen and (min-height:440px){
+ html{--bar:64px;scroll-padding-top:calc(var(--bar) + 10px)}
+ header{position:fixed;top:0;height:var(--bar);background:rgba(5,5,5,.95);border-bottom:1px solid #444}
+ header img{height:var(--bar)}
+ .home{min-width:44px}
+ nav a{min-width:44px}
+ nav a:last-child{padding:0 12px;color:#080808;background:white}
+}
+@media screen and (max-width:640px) and (min-height:440px){
+ html{--bar:56px}
+ header{gap:4px}
+ nav{gap:clamp(4px,2vw,12px)}
+ nav a:last-child{padding:0 8px}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+ .home img{transition:transform .18s ease-out}
+ .home:hover img,.home:focus-visible img{transform:translateY(-3px)}
+}
 </style>
 <noscript><style>.pressActions,.copy{display:none}@page{margin:13mm}
 @media print{
@@ -129,10 +147,28 @@ dialog .bottom{margin-top:8px;gap:4px 16px}
  #press a{order:2;align-self:flex-start;margin-top:4mm}
  #bio{font-size:11pt;line-height:1.45;letter-spacing:normal}
 }
+@media screen and (min-height:440px){
+ html{--bar:64px;scroll-padding-top:calc(var(--bar) + 10px)}
+ header{position:fixed;top:0;height:var(--bar);background:rgba(5,5,5,.95);border-bottom:1px solid #444}
+ header img{height:var(--bar)}
+ .home{min-width:44px}
+ nav a{min-width:44px}
+ nav a:last-child{padding:0 12px;color:#080808;background:white}
+}
+@media screen and (max-width:640px) and (min-height:440px){
+ html{--bar:56px}
+ header{gap:4px}
+ nav{gap:clamp(4px,2vw,12px)}
+ nav a:last-child{padding:0 8px}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+ .home img{transition:transform .18s ease-out}
+ .home:hover img,.home:focus-visible img{transform:translateY(-3px)}
+}
 </style></noscript></head>
 <body>
-<header><img src="Isotipo.png" alt="Luca Napoli"><nav aria-label="Main"><a href="#releases">Music</a><a href="#sets">Sets</a><a href="#press">Press</a><a href="mailto:booking@lucanapolidj.com">Booking ↗</a></nav></header>
-<main>
+<header><a class="home" href="#top" aria-label="Luca Napoli — back to top"><img src="Isotipo.png" alt=""></a><nav aria-label="Main"><a href="#releases">Music</a><a href="#sets">Sets</a><a href="#press">Press</a><a href="mailto:booking@lucanapolidj.com">Booking ↗</a></nav></header>
+<main id="top">
 <section class="hero">
 <img class="photo" src="back.jpg" alt="" fetchpriority="high">
 <div class="tag">DJ &amp; Producer / Barcelona</div>
