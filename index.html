@@ -14,7 +14,14 @@ h1,h2,h3,p{margin:0}h1{font:bold 12.6vw/.78 Arial,sans-serif;letter-spacing:-.08
 .play,.outline,.tools button,.tools a{border:var(--line);padding:0 18px}.play{background:white;color:black;border-color:white;height:52px}.play:hover{background:#ccc}.mail{font-size:16px;letter-spacing:-.02em}.copy{min-width:44px}.actions{gap:16px;flex-wrap:wrap}.contact{display:flex;align-items:center}.contact button{font:12px monospace}
 section:not(.hero),footer{border-top:var(--line);padding:36px var(--pad) 48px}.row{margin-bottom:26px}.tools{gap:8px}.tools .arrow{font:24px Arial;width:46px;padding:0}.tools button:hover,.tools a:hover,.outline:hover{background:white;color:black;text-decoration:none}
 #rack{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 72px)/5);gap:18px;overflow:auto;scroll-snap-type:x mandatory;padding:5px;margin:-5px;scrollbar-width:none}#rack.all{grid-auto-flow:row;grid-template-columns:repeat(5,1fr);row-gap:28px}.record{display:block;text-align:left;scroll-snap-align:start;min-width:0;align-self:start}.art{display:block;position:relative;background:#202020;aspect-ratio:1}.art img{width:100%;height:100%;display:block;filter:grayscale(1);object-fit:cover}.art:after{content:'';position:absolute;bottom:10px;right:10px;background:#111 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath fill='white' d='M14 11L25 18L14 25Z'/%3E%3C/svg%3E") center/contain no-repeat;border:1px solid #fff9;border-radius:100%;width:36px;height:36px}.record:hover .art:after,.record:focus-visible .art:after{filter:invert(1)}.record strong{display:block;font-size:clamp(17px,1.55vw,28px);letter-spacing:-.04em;margin:14px 0 5px}.record small{color:#bbb;font-size:11px;letter-spacing:.02em}.bottom{margin:26px 0 0;display:flex;gap:24px;flex-wrap:wrap}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:5vw}.split img{width:100%;height:100%;object-fit:cover;filter:grayscale(1)}.list>*{border-bottom:var(--line);width:100%;justify-content:space-between;padding:15px 0;text-align:left}.list>*:after{content:'▶︎';font-size:12px}.list>a:after{content:'↗'}.split h2{margin-bottom:20px}#bio{font-size:clamp(18px,1.7vw,34px);line-height:1.4;letter-spacing:-.03em}.pressActions{margin-top:24px;display:flex;flex-wrap:wrap;gap:10px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:5vw}.split img{width:100%;height:100%;object-fit:cover;filter:grayscale(1)}.setRow{display:flex;align-items:center;gap:12px;border-bottom:var(--line)}
+.setRow a:first-child{flex:1;align-items:flex-start;flex-direction:column;gap:4px;padding:12px 0}
+.setRow strong{font-size:clamp(16px,1.4vw,24px);letter-spacing:-.03em}
+.setRow small{font-size:11px;color:#ccc;letter-spacing:.04em}
+.setRow button,.cue{width:94px;border:1px solid #878787;flex:none}
+.setRow button:hover,.cue:hover{background:white;color:black;text-decoration:none}
+@media(max-width:380px){.setRow button,.cue{width:80px;font-size:11px}}
+.split h2{margin-bottom:20px}#bio{font-size:clamp(18px,1.7vw,34px);line-height:1.4;letter-spacing:-.03em}.pressActions{margin-top:24px;display:flex;flex-wrap:wrap;gap:10px}
 dialog{background:#121212;color:white;border:var(--line);padding:22px;width:min(94%,560px);max-height:92dvh}dialog::backdrop{background:#000c}dialog .row{margin-bottom:12px}dialog button{width:44px;font-size:28px}iframe{border:0;width:100%;display:block}dialog img{width:78px;filter:grayscale(1)}h3{font-size:24px;flex:1;letter-spacing:-.04em}[hidden]{display:none!important}
 @media(max-width:850px){
 #rack{grid-auto-columns:calc((100% - 36px)/3)}#rack.all{grid-template-columns:repeat(3,1fr)}.actions{align-items:flex-start;flex-direction:column;gap:4px}.hero{padding-bottom:22px}.photo{width:88%;object-position:39% center}.hero:after{background:linear-gradient(90deg,black 12%,transparent 65%),linear-gradient(0deg,#000b,transparent 50%)}}
@@ -255,9 +262,21 @@ dialog .bottom{margin-top:8px;gap:4px 16px}
 <button hidden type="button" class="inlinePlayer mono" aria-haspopup="dialog" aria-label="Open player for We Are Back">▶︎ Player</button>
 </article>
 </div>
-<div class="mono bottom"><button id="playlist" class="mono">▶ Spotify playlist</button><a href="https://music.apple.com/us/artist/luca-napoli/510172357">Apple Music ↗</a></div>
+<div class="mono bottom"><a id="playlist" class="mono" href="https://open.spotify.com/playlist/52eFKF4yWTxEBIr2oNqOJC">Spotify playlist ↗</a><a href="https://music.apple.com/us/artist/luca-napoli/510172357">Apple Music ↗</a></div>
 </section>
-<section class="split" id="sets"><img src="seconback.jpg" loading="lazy" alt="Luca Napoli at the decks"><div><h2>DJ sets</h2><div class="list"><a href="https://youtu.be/pesWwnhBoys">Dune Park · Watch from start</a></div></div></section>
+<section class="split" id="sets"><img src="seconback.jpg" loading="lazy" alt="Luca Napoli at the decks"><div><h2>DJ sets</h2><div class="list">
+<div class="setRow"><a href="https://youtu.be/pesWwnhBoys"><strong>Dune Park · Buenos Aires</strong><small>YouTube ↗ · From start</small></a><a class="cue mono" href="https://youtu.be/pesWwnhBoys?t=3720" aria-label="Watch Dune Park on YouTube from 1 hour 2 minutes">1:02:00 ↗</a></div>
+<div class="setRow"><a href="https://www.mixcloud.com/GlamSessions/luca-napoli-bs-as-arg-side-b/"><strong>Glam Sessions · Side B</strong><small>Mixcloud ↗ · <time datetime="PT7353S">2:02:33</time></small></a>
+<button hidden class="mono" aria-label="Open player for Glam Sessions · Side B" aria-haspopup="dialog">Player</button></div>
+<div class="setRow"><a href="https://www.mixcloud.com/ciclo-demon-roof/podcast-demon-roof-63-lucas-napoli/"><strong>Demon Roof #63</strong><small>Mixcloud ↗ · <time datetime="PT3658S">1:00:58</time></small></a>
+<button hidden class="mono" aria-label="Open player for Demon Roof #63" aria-haspopup="dialog">Player</button></div>
+<div class="setRow"><a href="https://www.mixcloud.com/ciclo-demon-roof/podcast-demon-roof-68-lucas-napoli/"><strong>Demon Roof #68</strong><small>Mixcloud ↗ · <time datetime="PT3640S">1:00:40</time></small></a>
+<button hidden class="mono" aria-label="Open player for Demon Roof #68" aria-haspopup="dialog">Player</button></div>
+<div class="setRow"><a href="https://www.mixcloud.com/luca_napoli/techno-army-luca-napoli-set/"><strong>Techno Army</strong><small>Mixcloud ↗ · <time datetime="PT5607S">1:33:27</time></small></a>
+<button hidden class="mono" aria-label="Open player for Techno Army" aria-haspopup="dialog">Player</button></div>
+<div class="setRow"><a href="https://www.mixcloud.com/luca_napoli/underclub-set/"><strong>Underclub</strong><small>Mixcloud ↗ · <time datetime="PT3619S">1:00:19</time></small></a>
+<button hidden class="mono" aria-label="Open player for Underclub" aria-haspopup="dialog">Player</button></div>
+</div></div></section>
 <section class="split" id="press"><div><h2>Press</h2><a class="mono" href="mailto:booking@lucanapolidj.com?subject=Luca%20Napoli%20press%20kit%20request">Request press kit ↗</a></div>
 <div><p id="bio">Luca Napoli is a techno DJ and producer from Miramar, Argentina, based in Barcelona. He started out playing guitar and singing in the metal scene. His DJ sets move from hypnotic loops and dark grooves into raw techno, weaving in his own productions. His releases include music on Autektone, Set About and Volta.</p><div class="pressActions"><button class="outline" data-copy="bio">Copy bio</button><button class="outline" onclick="window.print()">Print artist sheet</button></div></div></section>
 </main><footer><a href="mailto:booking@lucanapolidj.com">booking@lucanapolidj.com</a><a href="https://www.instagram.com/lucanapolidj/">Instagram ↗</a></footer>
@@ -278,13 +297,6 @@ const records=cards.map(card=>{
   [link.hostname==='open.spotify.com'?'spotify':'apple']:link.href
  };
 });
-const sets=[
-  "https://player-widget.mixcloud.com/widget/iframe/?hide_cover=1&feed=%2FGlamSessions%2Fluca-napoli-bs-as-arg-side-b%2F",
-  "https://player-widget.mixcloud.com/widget/iframe/?hide_cover=1&feed=%2Fciclo-demon-roof%2Fpodcast-demon-roof-63-lucas-napoli%2F",
-  "https://player-widget.mixcloud.com/widget/iframe/?hide_cover=1&feed=%2Fciclo-demon-roof%2Fpodcast-demon-roof-68-lucas-napoli%2F",
-  "https://player-widget.mixcloud.com/widget/iframe/?hide_cover=1&feed=%2Fluca_napoli%2Ftechno-army-luca-napoli-set%2F",
-  "https://player-widget.mixcloud.com/widget/iframe/?hide_cover=1&feed=%2Fluca_napoli%2Funderclub-set%2F"
-];
 const $=s=>document.querySelector(s), rack=$('#rack'), modal=$('dialog');
 function listen(title,src,links,cover,height=352){
  $('#selected').textContent=title;
@@ -383,13 +395,20 @@ $('#searchBox').onsubmit=e=>{
  const first=rack.firstElementChild;
  (first.querySelector('.inlinePlayer:not([hidden])') || first.querySelector('.direct')).click();
 };
-$('#playlist').onclick=()=>listen('Spotify playlist','https://open.spotify.com/embed/playlist/52eFKF4yWTxEBIr2oNqOJC?theme=0',{Spotify:'https://open.spotify.com/playlist/52eFKF4yWTxEBIr2oNqOJC'});
-sets.forEach((src,i)=>{
- const b=document.createElement('button');
- b.textContent=['Glam Sessions · Side B','Demon Roof 63','Demon Roof 68','Techno Army','Underclub'][i];
- b.onclick=()=>listen(b.textContent,src,{Mixcloud:'https://www.mixcloud.com'+new URL(src).searchParams.get('feed')},null,130);
- $('.list').append(b);
-});
+if(typeof modal.showModal==='function'){
+ $('#playlist').onclick=e=>{
+  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+  e.preventDefault();
+  const url=e.currentTarget.href;
+  listen('Spotify playlist',url.replace('.com/','.com/embed/')+'?theme=0',{Spotify:url});
+ };
+ document.querySelectorAll('.setRow button').forEach(button=>{
+  const link=button.previousElementSibling;
+  const src='https://player-widget.mixcloud.com/widget/iframe/?hide_cover=1&feed='+encodeURIComponent(link.pathname);
+  button.onclick=()=>listen(link.querySelector('strong').textContent,src,{Mixcloud:link.href},null,130);
+  button.hidden=false;
+ });
+}
 document.querySelectorAll('[data-copy]').forEach(b=>{
  const original=b.innerHTML;
  b.onclick=async()=>{
