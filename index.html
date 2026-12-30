@@ -159,6 +159,19 @@ dialog .bottom{margin-top:8px;gap:4px 16px}
  .motion #catalog:not([open]) ~ #rack [data-featured]:not(:focus-within) .art img{transform:scale(var(--magnify,1))}
  .motion #sets>img{clip-path:inset(0 var(--wipe,0%) 0 0)}
 }
+@media screen{
+ .setLinks{display:flex;gap:6px;max-width:100%}
+ .setLinks .play{flex:auto;width:auto;gap:12px;padding:0 16px}
+ .setLinks small{display:block;font-weight:400;letter-spacing:0}
+ .setLinks .start{border:1px solid #999;background:#090909;color:white;padding:0 14px;letter-spacing:0}
+ .setLinks .start:hover{background:#242424}
+ .setLinks a:focus-visible{outline:2px solid white;outline-offset:2px}
+}
+@media screen and (max-width:640px){
+ .setLinks{width:100%}
+ .setLinks .play,.setLinks .start{padding:0 8px;gap:6px}
+}
+@media print{.setLinks small,.setLinks .start{display:none}}
 </style>
 <noscript><style>.pressActions,.copy{display:none}@page{margin:13mm}
 @media print{
@@ -211,7 +224,8 @@ dialog .bottom{margin-top:8px;gap:4px 16px}
 <div class="tag">DJ &amp; Producer / Barcelona</div>
 <h1>LUCA<br>NAPOLI</h1>
 <p class="pitch">Raw, hypnotic techno with a dark groove.</p>
-<div class="actions"><a class="play" href="https://youtu.be/pesWwnhBoys?t=3720" aria-label="Watch Dune Park set on YouTube from 1:02:00">▶ &nbsp; Dune Park set &nbsp; ↗</a>
+<div class="actions"><div class="setLinks"><a class="play" href="https://youtu.be/pesWwnhBoys?t=3720" aria-label="Watch Dune Park set on YouTube from 1:02:00"><span aria-hidden="true">▶</span><span>Dune Park set<small>YouTube · 1:02:00 ↗</small></span></a>
+<a class="start mono" href="https://youtu.be/pesWwnhBoys" aria-label="From start — watch the Dune Park set on YouTube">From start ↗</a></div>
 <div class="contact"><a id="email" class="mail" href="mailto:booking@lucanapolidj.com">booking@lucanapolidj.com</a>
 <button class="copy" aria-label="Copy booking email" data-copy="email"><svg width="19" height="19" fill="none" stroke="currentColor" aria-hidden="true"><rect x="7" y="6" width="10" height="11"/><path d="M4 13H2V2H12V3"/></svg></button></div></div>
 </section>
