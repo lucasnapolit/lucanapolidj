@@ -188,6 +188,18 @@ dialog .bottom{margin-top:8px;gap:4px 16px}
  .inlinePlayer:not([hidden]) + .direct:focus-visible{outline:none}
  .inlinePlayer:not([hidden]) + .direct:focus-visible .service{outline:2px solid white}
 }
+#dock{position:fixed;inset:auto 0 0;z-index:3;display:flex;align-items:center;background:#111;border-top:1px solid #888;padding:6px var(--pad) calc(6px + env(safe-area-inset-bottom))}
+#dock button{height:48px}
+#restore{flex:1;min-width:0;justify-content:flex-start}
+#restore span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:bold}
+#restore small{color:#ccc;flex:none}
+#stop{width:48px;font-size:26px}
+html.docked{scroll-padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+.docked body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
+#minimize{width:auto;padding:0 10px;border:var(--line)}
+dialog .row{gap:8px}
+@media(max-width:420px){dialog{padding:12px}dialog .row img{width:40px}#minimize{padding:0 6px}}
+@media print{#dock{display:none}.docked body{padding:0}}
 </style>
 <noscript><style>.pressActions,.copy{display:none}@page{margin:13mm}
 @media print{
@@ -448,7 +460,10 @@ dialog .bottom{margin-top:8px;gap:4px 16px}
 </div><a class="mono" href="mailto:booking@lucanapolidj.com?subject=Luca%20Napoli%20press%20kit%20request">Request press kit ↗</a></div>
 <div><p id="bio">Luca Napoli is a techno DJ and producer from Miramar, Argentina, based in Barcelona. He started out playing guitar and singing in the metal scene. His DJ sets move from hypnotic loops and dark grooves into raw techno, weaving in his own productions. His releases include music on Autektone, Set About and Volta.</p><div class="pressActions"><button class="outline" data-copy="bio">Copy bio</button><button class="outline" onclick="window.print()">Save PDF / Print artist sheet</button></div></div></section>
 </main><footer><a href="mailto:booking@lucanapolidj.com">booking@lucanapolidj.com</a><a href="https://www.instagram.com/lucanapolidj/">Instagram ↗</a></footer>
-<dialog aria-labelledby="selected"><div class="row"><img alt="" hidden><h3 aria-live="polite" aria-atomic="true" id="selected"></h3><button aria-label="Close player">×</button></div><div id="releaseNav" role="group" aria-label="Browse releases" hidden>
+<aside id="dock" aria-label="Minimized player" hidden>
+<button id="restore" aria-haspopup="dialog"><small>↑ Player</small><span></span></button>
+<button id="stop" aria-label="Close player">×</button></aside>
+<dialog aria-labelledby="selected"><div class="row"><img alt="" hidden><h3 aria-live="polite" aria-atomic="true" id="selected"></h3><button id="minimize" class="mono" aria-label="Minimize player">− Min</button><button id="closePlayer" aria-label="Close player">×</button></div><div id="releaseNav" role="group" aria-label="Browse releases" hidden>
 <button id="previous" aria-label="Previous release">← Prev</button>
 <span class="mono" id="position"></span>
 <button id="next" aria-label="Next release">Next →</button>
@@ -466,7 +481,17 @@ const records=cards.map(card=>{
  };
 });
 const $=s=>document.querySelector(s), modal=$('dialog');
+const dock=$('#dock');
+let queue=[], returnTo;
+function setDock(visible){
+ dock.hidden=!visible;
+ document.documentElement.classList.toggle('docked',visible);
+}
 function listen(title,src,links,cover,height=352){
+ if(!dock.hidden && $('#player iframe')?.src===src){$('#restore').click();return}
+ if(!modal.open)returnTo=document.activeElement;
+ if(!cover){current=-1;queue=[];$('#releaseNav').hidden=true}
+ setDock(false);
  $('#selected').textContent=title;
  const img=$('dialog img');
  img.hidden=!cover;
@@ -486,37 +511,64 @@ function listen(title,src,links,cover,height=352){
  }
  if(!modal.open) modal.showModal();
 }
-$('dialog button').onclick=()=>modal.close();
+$('#minimize').onclick=()=>{
+ $('#restore span').textContent=$('#selected').textContent;
+ modal.close();
+ setDock(true);
+};
+$('#restore').onclick=()=>{
+ setDock(false);
+ modal.showModal();
+};
+$('#stop').onclick=()=>{
+ setDock(false);
+ finishPlayer(false);
+};
+$('#closePlayer').onclick=()=>modal.close();
 const catalog=$('#catalog');
 const featured=records.filter((record,i)=>cards[i].hasAttribute('data-featured'));
 let current=-1, matches=catalog.open?records:featured;
 function selectRelease(index){
- current=(index+matches.length)%matches.length;
- const {title,cover,spotify,apple,beatport,album}=matches[current];
- $('#releaseNav').hidden=matches.length===1;
- $('#position').textContent=String(current+1).padStart(2,'0')+' / '+matches.length;
+ current=(index+queue.length)%queue.length;
+ const {title,cover,spotify,apple,beatport,album}=queue[current];
+ $('#releaseNav').hidden=queue.length===1;
+ $('#position').textContent=String(current+1).padStart(2,'0')+' / '+queue.length;
  const src=spotify?spotify.replace('.com/','.com/embed/')+'?theme=0':apple.replace('music.apple','embed.music.apple');
  listen(title,src,{Spotify:spotify,'Apple Music':apple,Beatport:beatport,'Full album':album},cover,spotify?352:300);
 }
 $('#previous').onclick=()=>selectRelease(current-1);
 $('#next').onclick=()=>selectRelease(current+1);
 modal.addEventListener('keydown',e=>{
- if(current<0 || matches.length<2 || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.repeat) return;
+ if(current<0 || queue.length<2 || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.repeat) return;
  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
   e.preventDefault();
   selectRelease(current+(e.key==='ArrowLeft'?-1:1));
  }
 });
-modal.onclose=()=>{
+// Keep the iframe mounted when minimizing. Only an explicit close releases it.
+modal.onclose=()=>{if(dock.hidden && !modal.open)finishPlayer(true)};
+function finishPlayer(follow){
  $('#player').replaceChildren();
  $('#releaseNav').hidden=true;
- if(current>=0){
-  const card=cards[records.indexOf(matches[current])];
-  card.querySelector('.inlinePlayer').focus({preventScroll:true});
+ const card=current>=0?cards[records.indexOf(queue[current])]:null;
+ const target=card?.querySelector('.inlinePlayer');
+ current=-1;
+ queue=[];
+ if(follow && target?.getClientRects().length){
+  target.focus({preventScroll:true});
   card.scrollIntoView({block:'nearest',inline:'nearest'});
-  current=-1;
+ }else{
+  const fallback=returnTo?.getClientRects().length?returnTo:$('#catalog summary');
+  if(follow)fallback.focus();
+  else{
+   const visible=[...document.querySelectorAll('main a,main button,main summary,footer a')].find(el=>{
+    const rect=el.getBoundingClientRect();
+    return rect.height>0 && rect.top>=64 && rect.bottom<=innerHeight;
+   });
+   (visible || fallback).focus();
+  }
  }
-};
+}
 $('#total').textContent=String(records.length).padStart(2,'0');
 if(typeof modal.showModal==='function'){
  cards.forEach((card,i)=>{
@@ -526,7 +578,11 @@ if(typeof modal.showModal==='function'){
   button.replaceChildren(badge);
   card.prepend(button);
   button.hidden=false;
-  button.onclick=()=>selectRelease(matches.indexOf(records[i]));
+  button.onclick=()=>{
+   if(!dock.hidden && queue[current]===records[i]){ $('#restore').click();return }
+   queue=matches.slice();
+   selectRelease(queue.indexOf(records[i]));
+  };
  });
 }
 $('#searchBox').hidden=false;
