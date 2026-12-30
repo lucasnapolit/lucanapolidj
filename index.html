@@ -122,6 +122,32 @@ dialog .bottom{margin-top:8px;gap:4px 16px}
  .home img{transition:transform .18s ease-out}
  .home:hover img,.home:focus-visible img{transform:translateY(-3px)}
 }
+/* Scroll effects are optional. Keep the static layout for print and reduced motion. */
+@media screen and (prefers-reduced-motion:no-preference){
+ @supports (animation-timeline:view()) and (animation-range:entry 0% entry 100%){
+  @keyframes depth{to{transform:translateY(14%)}}
+  .hero{view-timeline:--hero block;view-timeline-inset:0}
+  .hero .photo{
+   animation:depth linear both;
+   animation-timeline:--hero;
+   animation-range:exit-crossing 0% exit-crossing 100%;
+  }
+  @keyframes titleIn{from{transform:translateX(-.32em);opacity:.65}}
+  @keyframes sleeveIn{from{transform:translateY(18px);opacity:.78}}
+  section h2,.record[data-featured],#sets>img{
+   animation:titleIn linear both;
+   animation-timeline:view();
+   animation-range:entry 0% entry 100%;
+  }
+  .record[data-featured],#sets>img{
+   animation-name:sleeveIn;
+   animation-range:entry 0% entry 55%;
+  }
+  #releases{view-timeline:--music block}
+  .record[data-featured]{animation-timeline:--music;animation-range:entry-crossing 120px entry-crossing 440px}
+  .record:focus-within{animation:none}
+ }
+}
 </style>
 <noscript><style>.pressActions,.copy{display:none}@page{margin:13mm}
 @media print{
