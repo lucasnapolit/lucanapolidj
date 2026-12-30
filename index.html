@@ -172,6 +172,7 @@ dialog .bottom{margin-top:8px;gap:4px 16px}
  .setLinks .play,.setLinks .start{padding:0 8px;gap:6px}
 }
 @media print{.setLinks small,.setLinks .start{display:none}}
+@media screen{#rack .record.filtered{display:none}}
 </style>
 <noscript><style>.pressActions,.copy{display:none}@page{margin:13mm}
 @media print{
@@ -449,7 +450,7 @@ const records=cards.map(card=>{
   [link.hostname==='open.spotify.com'?'spotify':'apple']:link.href
  };
 });
-const $=s=>document.querySelector(s), rack=$('#rack'), modal=$('dialog');
+const $=s=>document.querySelector(s), modal=$('dialog');
 function listen(title,src,links,cover,height=352){
  $('#selected').textContent=title;
  const img=$('dialog img');
@@ -521,7 +522,8 @@ function filterReleases(){
  const words=query.value.trim().split(/\s+/).map(normalize).filter(Boolean);
  const active=words.length>0;
  matches=catalog.open?records.filter((record,i)=>words.every(word=>terms[i].includes(word))):featured;
- rack.replaceChildren(...(active?matches.map(record=>cards[records.indexOf(record)]):cards));
+ // Keep the printable selection in the document while filtering the screen.
+ cards.forEach((card,i)=>card.classList.toggle('filtered',active && !matches.includes(records[i])));
  clearSearch.hidden=!query.value;
  $('#results').textContent=!active?'':matches.length
   ?matches.length+' of '+records.length+' releases'
@@ -532,10 +534,6 @@ function resetSearch(){
  filterReleases();
  query.focus();
 }
-window.addEventListener('beforeprint',()=>rack.replaceChildren(...cards.filter(card=>card.hasAttribute('data-featured'))));
-window.addEventListener('afterprint',()=>{
- filterReleases();
-});
 query.oninput=filterReleases;
 clearSearch.onclick=resetSearch;
 query.onkeydown=e=>{
@@ -544,7 +542,7 @@ query.onkeydown=e=>{
 $('#searchBox').onsubmit=e=>{
  e.preventDefault();
  if(!matches.length)return;
- const first=rack.firstElementChild;
+ const first=cards[records.indexOf(matches[0])];
  (first.querySelector('.inlinePlayer:not([hidden])') || first.querySelector('.direct')).click();
 };
 if(typeof modal.showModal==='function'){
