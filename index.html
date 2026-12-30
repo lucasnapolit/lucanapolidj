@@ -173,6 +173,21 @@ dialog .bottom{margin-top:8px;gap:4px 16px}
 }
 @media print{.setLinks small,.setLinks .start{display:none}}
 @media screen{#rack .record.filtered{display:none}}
+@media screen{
+ .record{position:relative;isolation:isolate}
+ .record .inlinePlayer:not([hidden]){
+  position:absolute;inset:0 0 auto;z-index:1;aspect-ratio:1;
+  background:transparent;border:0;align-items:flex-end;justify-content:flex-end;
+  padding:8px;color:white;text-decoration:none
+ }
+ .inlinePlayer:not([hidden]) + .direct .art:after{display:none}
+ .inlinePlayer span{padding:9px 11px;background:#090909;border:1px solid #aaa}
+ .inlinePlayer:is(:hover,:focus-visible) span{background:white;color:black}
+ .inlinePlayer:focus-visible{outline:2px solid white;outline-offset:2px}
+ .record:focus-within{scroll-margin-top:8px}
+ .inlinePlayer:not([hidden]) + .direct:focus-visible{outline:none}
+ .inlinePlayer:not([hidden]) + .direct:focus-visible .service{outline:2px solid white}
+}
 </style>
 <noscript><style>.pressActions,.copy{display:none}@page{margin:13mm}
 @media print{
@@ -506,6 +521,10 @@ $('#total').textContent=String(records.length).padStart(2,'0');
 if(typeof modal.showModal==='function'){
  cards.forEach((card,i)=>{
   const button=card.querySelector('.inlinePlayer');
+  const badge=document.createElement('span');
+  badge.textContent=button.textContent;
+  button.replaceChildren(badge);
+  card.prepend(button);
   button.hidden=false;
   button.onclick=()=>selectRelease(matches.indexOf(records[i]));
  });
