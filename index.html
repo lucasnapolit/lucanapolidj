@@ -193,6 +193,14 @@ dialog .bottom{margin-top:8px;gap:4px 16px}
 #restore{flex:1;min-width:0;justify-content:flex-start}
 #restore span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:bold}
 #restore small{color:#ccc;flex:none}
+#dockLink{flex:none;padding:0 10px;min-height:48px;border-left:var(--line);border-right:var(--line)}
+#dockLink:hover,#dockLink:focus-visible{background:white;color:black}
+#restore{padding-right:10px}
+@media(max-width:600px){
+ #restore{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px}
+ #restore span{max-width:100%;font-size:14px}
+ #dockLink{padding:0 6px;letter-spacing:0}
+}
 #stop{width:48px;font-size:26px}
 html.docked{scroll-padding-bottom:calc(70px + env(safe-area-inset-bottom))}
 .docked body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
@@ -462,6 +470,7 @@ dialog .row{gap:8px}
 </main><footer><a href="mailto:booking@lucanapolidj.com">booking@lucanapolidj.com</a><a href="https://www.instagram.com/lucanapolidj/">Instagram ↗</a></footer>
 <aside id="dock" aria-label="Minimized player" hidden>
 <button id="restore" aria-haspopup="dialog"><small>↑ Player</small><span></span></button>
+<a id="dockLink" class="mono" target="_blank" rel="noopener" hidden></a>
 <button id="stop" aria-label="Close player">×</button></aside>
 <dialog aria-labelledby="selected"><div class="row"><img alt="" hidden><h3 aria-live="polite" aria-atomic="true" id="selected"></h3><button id="minimize" class="mono" aria-label="Minimize player">− Min</button><button id="closePlayer" aria-label="Close player">×</button></div><div id="releaseNav" role="group" aria-label="Browse releases" hidden>
 <button id="previous" aria-label="Previous release">← Prev</button>
@@ -503,11 +512,19 @@ function listen(title,src,links,cover,height=352){
  f.src=src;
  $('#player').replaceChildren(f);
  $('#links').replaceChildren();
+ const shortcut=$('#dockLink');
+ shortcut.hidden=true;
  for(const [name,url] of Object.entries(links)){
    if(!url)continue;
    const a=document.createElement('a');
    a.href=url;a.textContent='Open '+name+' ↗';a.target='_blank';a.rel='noopener';
    $('#links').append(a);
+   if(shortcut.hidden){
+    shortcut.href=a.href;
+    shortcut.textContent=name+' ↗';
+    shortcut.setAttribute('aria-label','Open '+title+' on '+name+' in a new tab');
+    shortcut.hidden=false;
+   }
  }
  if(!modal.open) modal.showModal();
 }
