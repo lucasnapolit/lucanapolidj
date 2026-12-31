@@ -233,6 +233,12 @@ dialog .row{gap:8px}
   dialog .row img{display:none}
  }
 }
+#player{position:relative;background:#080808}
+#wait{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;background:#090909}
+#wait img{width:min(38%,148px);aspect-ratio:1;object-fit:cover}
+#wait span{max-width:90%;text-align:center;color:#ddd}
+#retry{width:auto;padding:0 12px;border:1px solid #888;font:bold 12px monospace;text-transform:uppercase}
+#retry:hover,#retry:focus-visible{background:white;color:black}
 </style>
 <noscript><style>.pressActions,.copy{display:none}@page{margin:13mm}
 @media print{
@@ -556,7 +562,8 @@ dialog .row{gap:8px}
 <button id="previous" aria-label="Previous release">← Prev</button>
 <span class="mono" id="position"></span>
 <button id="next" aria-label="Next release">Next →</button>
-</div><div id="player"></div><div id="links" class="bottom mono"></div></dialog>
+</div><div id="player"><div id="frame"></div><div id="wait" hidden><img alt="" hidden><span class="mono" role="status"></span></div></div>
+<div class="bottom mono"><button id="retry" type="button" aria-label="Reload player if blank">↻ Reload player</button><div id="links" style="display:contents"></div></div></dialog>
 <script>
 const cards=Array.from(document.querySelectorAll('#rack .record'));
 const records=cards.map(card=>{
@@ -576,6 +583,7 @@ function setDock(visible){
  dock.hidden=!visible;
  document.documentElement.classList.toggle('docked',visible);
 }
+let waitTimer;
 function listen(title,src,links,cover,height=352){
  if(!dock.hidden && $('#player iframe')?.src===src){$('#restore').click();return}
  if(!modal.open)returnTo=document.activeElement;
@@ -585,12 +593,34 @@ function listen(title,src,links,cover,height=352){
  const img=$('dialog img');
  img.hidden=!cover;
  if(cover) img.src=cover;
- const f=document.createElement('iframe');
- f.title=title+' player';
- f.allow='encrypted-media; fullscreen';
- f.height=height;
- f.src=src;
- $('#player').replaceChildren(f);
+ const provider=Object.keys(links).find(name=>links[name]);
+ function loadFrame(){
+  const f=document.createElement('iframe');
+  f.title=title+' player';
+  f.allow='encrypted-media; fullscreen';
+  f.height=height;
+  const wait=$('#wait');
+  const art=$('#wait img');
+  art.hidden=!cover;
+  if(cover)art.src=cover;
+  wait.hidden=false;
+  $('#wait span').textContent='Loading '+provider+'…';
+  clearTimeout(waitTimer);
+  const done=()=>{
+   if(!f.isConnected)return;
+   clearTimeout(waitTimer);
+   wait.hidden=true;
+  };
+  f.onload=done;
+  f.onerror=done;
+  waitTimer=setTimeout(()=>{
+   if(f.isConnected)$('#wait span').textContent='Still loading? Try Reload player below.';
+  },6000);
+  f.src=src;
+  $('#frame').replaceChildren(f);
+ }
+ $('#retry').onclick=loadFrame;
+ loadFrame();
  $('#links').replaceChildren();
  const shortcut=$('#dockLink');
  shortcut.hidden=true;
@@ -646,7 +676,10 @@ modal.addEventListener('keydown',e=>{
 // Keep the iframe mounted when minimizing. Only an explicit close releases it.
 modal.onclose=()=>{if(dock.hidden && !modal.open)finishPlayer(true)};
 function finishPlayer(follow){
- $('#player').replaceChildren();
+ clearTimeout(waitTimer);
+ $('#wait').hidden=true;
+ $('#retry').onclick=null;
+ $('#frame').replaceChildren();
  $('#releaseNav').hidden=true;
  const card=current>=0?cards[records.indexOf(queue[current])]:null;
  const target=card?.querySelector('.inlinePlayer');
