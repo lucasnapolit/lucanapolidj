@@ -220,6 +220,19 @@ dialog .row{gap:8px}
  .record .direct{font-size:7pt;min-height:0}
  .listenHere iframe{display:none}
 }
+@media screen{
+ dialog .bottom{border-top:var(--line);margin-top:12px;padding-top:4px}
+ dialog .row{position:sticky;top:0;background:#121212;z-index:1}
+ @media(max-width:420px) or (max-height:650px){
+  dialog{padding:10px;max-height:96dvh}
+  dialog .row{margin-bottom:8px}
+  dialog h3{font-size:17px;line-height:1.15}
+  #releaseNav{margin-bottom:8px;padding-top:6px}
+ }
+ @media(max-width:360px) or (max-height:450px){
+  dialog .row img{display:none}
+ }
+}
 </style>
 <noscript><style>.pressActions,.copy{display:none}@page{margin:13mm}
 @media print{
@@ -543,7 +556,7 @@ dialog .row{gap:8px}
 <button id="previous" aria-label="Previous release">← Prev</button>
 <span class="mono" id="position"></span>
 <button id="next" aria-label="Next release">Next →</button>
-</div><div id="links" class="bottom mono"></div><div id="player"></div></dialog>
+</div><div id="player"></div><div id="links" class="bottom mono"></div></dialog>
 <script>
 const cards=Array.from(document.querySelectorAll('#rack .record'));
 const records=cards.map(card=>{
@@ -594,6 +607,7 @@ function listen(title,src,links,cover,height=352){
    }
  }
  if(!modal.open) modal.showModal();
+ modal.scrollTop=0;
 }
 $('#minimize').onclick=()=>{
  $('#restore span').textContent=$('#selected').textContent;
