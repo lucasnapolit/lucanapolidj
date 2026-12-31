@@ -645,6 +645,14 @@ $('#minimize').onclick=()=>{
  setDock(true);
 };
 $('#restore').onclick=()=>{
+ // Follow the current catalog filter without remounting the playing frame.
+ const active=queue[current];
+ if(active){
+  const index=matches.indexOf(active);
+  queue=index<0?[active]:matches.slice();
+  current=Math.max(0,index);
+  updateReleaseNav();
+ }
  setDock(false);
  modal.showModal();
 };
@@ -656,11 +664,14 @@ $('#closePlayer').onclick=()=>modal.close();
 const catalog=$('#catalog');
 const featured=records.filter((record,i)=>cards[i].hasAttribute('data-featured'));
 let current=-1, matches=catalog.open?records:featured;
+function updateReleaseNav(){
+ $('#releaseNav').hidden=queue.length===1;
+ $('#position').textContent=String(current+1).padStart(2,'0')+' / '+queue.length;
+}
 function selectRelease(index){
  current=(index+queue.length)%queue.length;
  const {title,cover,spotify,apple,beatport,album}=queue[current];
- $('#releaseNav').hidden=queue.length===1;
- $('#position').textContent=String(current+1).padStart(2,'0')+' / '+queue.length;
+ updateReleaseNav();
  const src=spotify.replace('.com/','.com/embed/')+'?theme=0';
  listen(title,src,{Spotify:spotify,'Apple Music':apple,'Extended Mix · Beatport':beatport,'Full album':album},cover,352);
 }
