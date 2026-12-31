@@ -74,6 +74,11 @@ dialog .bottom{margin-top:8px;gap:4px 16px}
  #rack.all{row-gap:20px}
 }
 @media print{#catalog{display:none}#rack .record:not([data-featured]){display:none!important}#releases h2{float:none;margin-bottom:12px}}
+@media screen{
+ #kit:not([hidden]){display:flex;justify-content:space-between;width:100%;background:#fff;color:#090909;min-height:48px;padding:12px;margin-bottom:12px;gap:8px;align-items:center}
+ #kitStatus:not(:empty){display:block;font:14px/1.45 Arial,sans-serif;margin:0 0 16px}
+}
+@media print{#kit,#kitStatus{display:none}}
 .pressFiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:14px}
 .pressFiles a{display:block;font-weight:bold}
 .pressFiles img{display:block;width:100%;height:auto;max-height:none;aspect-ratio:1;object-fit:contain;background:#ededed;margin-bottom:12px}
@@ -542,6 +547,8 @@ dialog .row{gap:8px}
 <button hidden class="mono" aria-label="Open player for Underclub" aria-haspopup="dialog">Player</button></div>
 </div></div></section>
 <section class="split" id="press"><div><h2>Press</h2>
+<button type="button" class="mono" id="kit" hidden>Download press kit <span>ZIP ↓</span></button>
+<span id="kitStatus" role="status"></span>
 <div class="pressFiles">
 <a href="about.jpg" download="Luca-Napoli-Portrait.jpg" aria-label="Download Luca Napoli portrait, JPG, 1080 by 1080 pixels">
 <img loading="lazy" src="about.jpg" width="1080" height="1080" alt="Close-up portrait of Luca Napoli">
@@ -807,6 +814,75 @@ if(typeof modal.showModal==='function'){
   button.onclick=()=>listen(link.querySelector('strong').textContent,src,{Mixcloud:link.href},null,130);
   button.hidden=false;
  });
+}
+// Bundle public press assets only on request. Store the already-compressed images as-is.
+function pressArchive(files){
+ const entries=[], directory=[];
+ let offset=0, size=0;
+ for(const {name,bytes} of files){
+  const filename=new TextEncoder().encode(name);
+  let crc=-1;
+  for(const byte of bytes){
+   crc^=byte;
+   for(let i=0;i<8;i++)crc=(crc>>>1)^((crc&1)?0xedb88320:0);
+  }
+  const header=new Uint8Array(30+filename.length), local=new DataView(header.buffer);
+  local.setUint32(0,0x04034b50,true);
+  local.setUint16(4,20,true);
+  local.setUint16(12,33,true); // ZIP epoch
+  local.setUint32(14,~crc,true);
+  local.setUint32(18,bytes.length,true);
+  local.setUint32(22,bytes.length,true);
+  local.setUint16(26,filename.length,true);
+  header.set(filename,30);
+  const record=new Uint8Array(46+filename.length), central=new DataView(record.buffer);
+  central.setUint32(0,0x02014b50,true);
+  central.setUint16(4,20,true);
+  record.set(header.subarray(4,30),6);
+  central.setUint32(42,offset,true);
+  record.set(filename,46);
+  directory.push(record);
+  entries.push(header,bytes);
+  offset+=header.length+bytes.length;
+  size+=record.length;
+ }
+ const end=new DataView(new ArrayBuffer(22));
+ end.setUint32(0,0x06054b50,true);
+ end.setUint16(8,files.length,true);
+ end.setUint16(10,files.length,true);
+ end.setUint32(12,size,true);
+ end.setUint32(16,offset,true);
+ return new Blob([...entries,...directory,end],{type:'application/zip'});
+}
+const kit=$('#kit');
+if(window.fetch && window.TextEncoder && URL.createObjectURL && $('.pressFiles a').protocol!=='file:'){
+ kit.hidden=false;
+ kit.onclick=async()=>{
+  const status=$('#kitStatus');
+  kit.disabled=true;
+  status.textContent='Preparing press kit…';
+  try{
+   const files=await Promise.all([...document.querySelectorAll('.pressFiles a')].map(async link=>{
+    const response=await fetch(link.href,{signal:AbortSignal.timeout(15000)});
+    if(!response.ok)throw Error();
+    const bytes=new Uint8Array(await response.arrayBuffer());
+    if(link.download.endsWith('.png')?bytes[0]!==137||bytes[1]!==80:bytes[0]!==255||bytes[1]!==216)throw Error();
+    return {name:link.download,bytes};
+   }));
+   const bio=['LUCA NAPOLI',$('#bio').textContent,'Booking · '+$('#email').textContent,'Dune Park · '+$('.play').href].join('\r\n\r\n');
+   files.push({name:'Luca-Napoli-Bio.txt',bytes:new TextEncoder().encode(bio)});
+   const link=document.createElement('a');
+   link.href=URL.createObjectURL(pressArchive(files));
+   link.download='Luca-Napoli-Press-Kit.zip';
+   document.body.append(link);
+   link.click();
+   link.remove();
+   setTimeout(()=>URL.revokeObjectURL(link.href),60000);
+   status.textContent='ZIP ready · Portrait, logo and bio';
+  }catch{
+   status.textContent='ZIP unavailable. Download the portrait and logo separately and use Copy bio.';
+  }finally{kit.disabled=false}
+ };
 }
 document.querySelectorAll('[data-copy]').forEach(b=>{
  const original=b.innerHTML;
