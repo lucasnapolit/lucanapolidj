@@ -11,7 +11,11 @@ header{height:74px;padding:0 var(--pad);position:absolute;inset:0 0 auto;z-index
 .photo,.hero:after{position:absolute;inset:0;width:100%;height:100%;z-index:-1}.photo{object-fit:cover;filter:grayscale(1);width:76%;left:auto;object-position:50% 37%}.hero:after{content:'';background:linear-gradient(90deg,black 24%,transparent 62%),linear-gradient(0deg,#0009,transparent 30%)}
 .tag{display:flex;align-items:center;gap:14px}.tag:before{content:'';width:51px;height:13px;background:repeating-linear-gradient(110deg,white 0 3px,transparent 3px 6px)}
 h1,h2,h3,p{margin:0}h1{font:bold 12.6vw/.78 Arial,sans-serif;letter-spacing:-.088em;margin:2.1vw 0 2vw -.065em;transform:scaleX(.88);transform-origin:left;-webkit-text-stroke:.025em}h2{font-size:clamp(34px,4vw,86px);letter-spacing:-.065em;text-transform:uppercase;line-height:1}sup{font:normal 13px monospace;letter-spacing:0;vertical-align:top;margin-left:10px;color:#ccc}.pitch{font-size:clamp(16px,1.35vw,24px);letter-spacing:-.025em;margin-bottom:24px}
-.play,.outline,.tools button,.tools a{border:var(--line);padding:0 18px}.play{background:white;color:black;border-color:white;height:52px}.play:hover{background:#ccc}.mail{font-size:16px;letter-spacing:-.02em}.copy{min-width:44px}.actions{gap:16px;flex-wrap:wrap}.contact{display:flex;align-items:center}.contact button{font:12px monospace}
+.play,.outline,.tools button,.tools a{border:var(--line);padding:0 18px}.play{background:white;color:black;border-color:white;height:52px}.play:hover{background:#ccc}.mail{font-size:16px;letter-spacing:-.02em}.copy{min-width:44px}.actions{gap:16px;flex-wrap:wrap}.contact{display:flex;align-items:center;flex-wrap:wrap;max-width:100%}
+.mail{overflow-wrap:anywhere;min-width:0}
+#saveContact{font-size:11px;letter-spacing:.04em;padding:0 10px;border:1px solid #888;background:#090909}
+@media(max-width:640px){.contact{justify-content:center;width:100%}}
+@media print{#saveContact{display:none}}.contact button{font:12px monospace}
 section:not(.hero),footer{border-top:var(--line);padding:36px var(--pad) 48px}.row{margin-bottom:26px}.tools{gap:8px}.tools .arrow{font:24px Arial;width:46px;padding:0}.tools button:hover,.tools a:hover,.outline:hover{background:white;color:black;text-decoration:none}
 #rack{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 72px)/5);gap:18px;overflow:auto;scroll-snap-type:x mandatory;padding:5px;margin:-5px;scrollbar-width:none}#rack.all{grid-auto-flow:row;grid-template-columns:repeat(5,1fr);row-gap:28px}.record{display:block;text-align:left;scroll-snap-align:start;min-width:0;align-self:start}.art{display:block;position:relative;background:#202020;aspect-ratio:1}.art img{width:100%;height:100%;display:block;filter:grayscale(1);object-fit:cover}.art:after{content:'';position:absolute;bottom:10px;right:10px;background:#111 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath fill='white' d='M14 11L25 18L14 25Z'/%3E%3C/svg%3E") center/contain no-repeat;border:1px solid #fff9;border-radius:100%;width:36px;height:36px}.record:hover .art:after,.record:focus-visible .art:after{filter:invert(1)}.record strong{display:block;font-size:clamp(17px,1.55vw,28px);letter-spacing:-.04em;margin:14px 0 5px}.record small{color:#bbb;font-size:11px;letter-spacing:.02em}.bottom{margin:26px 0 0;display:flex;gap:24px;flex-wrap:wrap}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:5vw}.split img{width:100%;height:100%;object-fit:cover;filter:grayscale(1)}.setRow{display:flex;align-items:center;gap:12px;border-bottom:var(--line)}
@@ -299,7 +303,7 @@ dialog .row{gap:8px}
 <div class="actions"><div class="setLinks"><a class="play" href="https://youtu.be/pesWwnhBoys?t=3720" aria-label="Watch Dune Park set on YouTube from 1:02:00"><span aria-hidden="true">▶</span><span>Dune Park set<small>YouTube · 1:02:00 ↗</small></span></a>
 <a class="start mono" href="https://youtu.be/pesWwnhBoys" aria-label="From start — watch the Dune Park set on YouTube">From start ↗</a></div>
 <div class="contact"><a id="email" class="mail" href="mailto:booking@lucanapolidj.com">booking@lucanapolidj.com</a>
-<button class="copy" aria-label="Copy booking email" data-copy="email"><svg width="19" height="19" fill="none" stroke="currentColor" aria-hidden="true"><rect x="7" y="6" width="10" height="11"/><path d="M4 13H2V2H12V3"/></svg></button></div></div>
+<button class="copy" aria-label="Copy booking email" data-copy="email"><svg width="19" height="19" fill="none" stroke="currentColor" aria-hidden="true"><rect x="7" y="6" width="10" height="11"/><path d="M4 13H2V2H12V3"/></svg></button><a id="saveContact" class="mono" download="Luca-Napoli-Booking.vcf" href="data:text/vcard;charset=utf-8,BEGIN%3AVCARD%0D%0AVERSION%3A3.0%0D%0AN%3ANapoli%3BLuca%3B%3B%3B%0D%0AFN%3ALuca%20Napoli%0D%0ATITLE%3ADJ%20and%20producer%0D%0AEMAIL%3BTYPE%3DINTERNET%2CWORK%3Abooking%40lucanapolidj.com%0D%0AURL%3Ahttps%3A%2F%2Fyoutu.be%2FpesWwnhBoys%3Ft%3D3720%0D%0ANOTE%3ABooking%20contact.%20Dune%20Park%20set%20on%20YouTube%20from%201%3A02%3A00.%0D%0AEND%3AVCARD%0D%0A" aria-label="Save contact with booking email and Dune Park set (vCard)">Save contact ↓</a></div></div>
 </section>
 <section id="releases">
 <h2>Releases</h2>
@@ -869,6 +873,9 @@ if(window.fetch && window.TextEncoder && URL.createObjectURL && $('.pressFiles a
     if(link.download.endsWith('.png')?bytes[0]!==137||bytes[1]!==80:bytes[0]!==255||bytes[1]!==216)throw Error();
     return {name:link.download,bytes};
    }));
+   const contact=$('#saveContact');
+   const vcard=decodeURIComponent(contact.href.split(',')[1]);
+   files.push({name:contact.download,bytes:new TextEncoder().encode(vcard)});
    const bio=['LUCA NAPOLI',$('#bio').textContent,'Booking · '+$('#email').textContent,'Dune Park · '+$('.play').href].join('\r\n\r\n');
    files.push({name:'Luca-Napoli-Bio.txt',bytes:new TextEncoder().encode(bio)});
    const link=document.createElement('a');
@@ -878,7 +885,7 @@ if(window.fetch && window.TextEncoder && URL.createObjectURL && $('.pressFiles a
    link.click();
    link.remove();
    setTimeout(()=>URL.revokeObjectURL(link.href),60000);
-   status.textContent='ZIP ready · Portrait, logo and bio';
+   status.textContent='ZIP ready · Portrait, logo, bio and contact';
   }catch{
    status.textContent='ZIP unavailable. Download the portrait and logo separately and use Copy bio.';
   }finally{kit.disabled=false}
