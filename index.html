@@ -208,6 +208,15 @@ html.docked{scroll-padding-bottom:calc(70px + env(safe-area-inset-bottom))}
 dialog .row{gap:8px}
 @media(max-width:420px){dialog{padding:12px}dialog .row img{width:40px}#minimize{padding:0 6px}}
 @media print{#dock{display:none}.docked body{padding:0}}
+@media screen{
+ #catalog #searchBox{margin-bottom:10px}
+ #years{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;margin-bottom:18px}
+ #years button{min-height:44px;border:1px solid #777;font:bold 14px monospace}
+ #years button[aria-pressed=true]{background:white;color:black;border-color:white}
+ #years button:focus-visible{outline:2px solid white;outline-offset:1px}
+ @media(max-width:640px){#years{grid-template-columns:repeat(4,minmax(0,1fr))}}
+}
+@media print{#years{display:none}}
 </style>
 <noscript><style>.pressActions,.copy{display:none}@page{margin:13mm}
 @media print{
@@ -274,6 +283,7 @@ dialog .row{gap:8px}
 <input type="text" inputmode="search" enterkeyhint="go" autocomplete="off" spellcheck="false" id="query" aria-label="Search releases by title, artist or year" aria-controls="rack" placeholder="Title, artist or year">
 <button type="button" class="mono" id="clearSearch" hidden>Clear</button>
 </form>
+<div id="years" role="group" aria-label="Filter by release year" hidden></div>
 <p id="results" role="status"></p>
 </details>
 <div id="rack" class="all">
@@ -604,24 +614,43 @@ if(typeof modal.showModal==='function'){
 }
 $('#searchBox').hidden=false;
 catalog.addEventListener('toggle',()=>{
- if(!catalog.open)query.value='';
+ if(!catalog.open){query.value='';yearFilter=''}
  filterReleases();
 });
 const query=$('#query'), clearSearch=$('#clearSearch');
 const normalize=value=>value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
 const terms=records.map(({title,artist,year})=>normalize([title,artist,year].join(' ')));
+let yearFilter='';
+const years=$('#years');
+for(const year of ['',...new Set(records.map(record=>record.year).sort().reverse())]){
+ const option=document.createElement('button');
+ option.type='button';
+ option.value=year;
+ option.textContent=year || 'All';
+ option.setAttribute('aria-label',year || 'All years');
+ option.setAttribute('aria-controls','rack');
+ option.setAttribute('aria-pressed',String(year===yearFilter));
+ option.onclick=()=>{
+  yearFilter=year;
+  filterReleases();
+ };
+ years.append(option);
+}
+years.hidden=false;
 function filterReleases(){
+ for(const button of years.children)button.setAttribute('aria-pressed',String(button.value===yearFilter));
  const words=query.value.trim().split(/\s+/).map(normalize).filter(Boolean);
- const active=words.length>0;
- matches=catalog.open?records.filter((record,i)=>words.every(word=>terms[i].includes(word))):featured;
+ const active=words.length>0 || !!yearFilter;
+ matches=catalog.open?records.filter((record,i)=>(!yearFilter || record.year===yearFilter) && words.every(word=>terms[i].includes(word))):featured;
  // Keep the printable selection in the document while filtering the screen.
  cards.forEach((card,i)=>card.classList.toggle('filtered',active && !matches.includes(records[i])));
- clearSearch.hidden=!query.value;
+ clearSearch.hidden=!query.value && !yearFilter;
  $('#results').textContent=!active?'':matches.length
   ?matches.length+' of '+records.length+' releases'
   :'No matches. Try another title, artist or year.';
 }
 function resetSearch(){
+ yearFilter='';
  query.value='';
  filterReleases();
  query.focus();
@@ -629,7 +658,7 @@ function resetSearch(){
 query.oninput=filterReleases;
 clearSearch.onclick=resetSearch;
 query.onkeydown=e=>{
- if(e.key==='Escape' && query.value){e.preventDefault();resetSearch()}
+ if(e.key==='Escape' && (query.value || yearFilter)){e.preventDefault();resetSearch()}
 };
 $('#searchBox').onsubmit=e=>{
  e.preventDefault();
