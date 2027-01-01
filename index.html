@@ -181,6 +181,37 @@ dialog .bottom{margin-top:8px;gap:4px 16px}
  .setLinks .play,.setLinks .start{padding:0 8px;gap:6px}
 }
 @media print{.setLinks small,.setLinks .start{display:none}}
+@media screen{
+ .catalogView label{display:none}
+ @supports selector(:has(input:checked)){
+  .catalogView{display:flex;clear:both;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
+  .catalogView label{display:flex;gap:9px;min-height:44px;align-items:center;cursor:pointer}
+  .catalogView input{margin:0;width:20px;height:20px;accent-color:white}
+  #catalog #results:not(:empty){margin:0;font-size:14px}
+  #catalog #years{margin-bottom:6px}
+  #catalog[open]:has(#compact:checked) ~ #rack.all{grid-template-columns:1fr;gap:0 32px}
+  @media(min-width:900px){
+   #catalog[open]:has(#compact:checked) ~ #rack.all{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  #catalog[open]:has(#compact:checked) ~ #rack .record{
+   flex-direction:row;align-items:center;gap:8px;border-top:var(--line);padding:10px 0;
+  }
+  #catalog[open]:has(#compact:checked) ~ #rack .listenHere{flex:1;min-width:0}
+  #catalog[open]:has(#compact:checked) ~ #rack .inlinePlayer{
+   display:grid;grid-template-columns:clamp(52px,15vw,68px) minmax(0,1fr);column-gap:12px;row-gap:4px;
+   align-content:center;overflow-wrap:anywhere
+  }
+  #catalog[open]:has(#compact:checked) ~ #rack .art{grid-row:1/3;align-self:center;width:100%}
+  #catalog[open]:has(#compact:checked) ~ #rack .art:after{
+   content:"▶";bottom:0;right:0;width:24px;height:24px;display:grid;place-items:center;padding:0
+  }
+  #catalog[open]:has(#compact:checked) ~ #rack .listenHere[open] .art:after{content:"−"}
+  #catalog[open]:has(#compact:checked) ~ #rack strong{margin:0;align-self:end;font-size:clamp(16px,1.35vw,22px);letter-spacing:-.02em}
+  #catalog[open]:has(#compact:checked) ~ #rack .direct{margin:0;letter-spacing:0;font-size:11px}
+  #catalog[open]:has(#compact:checked) ~ #rack .record:has(.listenHere[open]){display:block}
+ }
+ .inlinePlayer:is(:hover,:focus-visible) small{color:inherit}
+}
 @media screen{#rack .record.filtered{display:none}}
 @media screen{
  .record{position:relative;isolation:isolate}
@@ -315,7 +346,9 @@ dialog .row{gap:8px}
 <button type="button" class="mono" id="clearSearch" hidden>Clear</button>
 </form>
 <div id="years" role="group" aria-label="Filter by release year" hidden></div>
-<p id="results" role="status"></p>
+<div class="catalogView">
+<label class="mono" for="compact"><input type="checkbox" id="compact" aria-controls="rack" checked>Compact list</label>
+<p id="results" role="status"></p></div>
 </details>
 <div id="rack" class="all">
 <article class="record" data-featured data-beatport="https://www.beatport.com/de/release/metal-koto-extended-mix/7707491">
