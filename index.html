@@ -357,60 +357,67 @@ header nav a:not(:last-child):hover{text-decoration-color:var(--ember);text-unde
 @media(prefers-reduced-motion:reduce){#performance figure img{transition:none}}
 }
 
-/* V46 — Light bar: directional red spill on the room, not on the photographs. */
-@media screen {
- body{background:#080708;--line:1px solid #ffffff20;--ember:#e7e5e4}
- main{position:relative;isolation:isolate;}
+/* V47 — Amsterdam red light: intense directional neon spill on black surfaces. */
+@media screen{
+ body{
+  background:linear-gradient(90deg,#320408 0%,#190306 16%,#0b0708 46%,#170305 78%,#380407 100%);
+  --line:1px solid #ffffff25;--ember:#eee;
+ }
+ main{position:relative;isolation:isolate}
  main>section:not(.hero),footer{
-  position:relative;isolation:isolate;
-  background:transparent;
+  position:relative;isolation:isolate;background:transparent;
   border-top:1px solid #ffffff14;
  }
- /* Elongated light sources sit outside the field of view.
-    Broad falloff suggests the bounce off dark walls and flooring. */
+ /* A narrow hot core, broad saturated spill, and a reflected wash.
+    These are light on the surrounding surface, never a filter on the images. */
  main>section:not(.hero)::before,footer::before{
   content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
   background:
-   radial-gradient(ellipse 5% 33% at var(--light-x) var(--light-y),#e51b247f,transparent 100%),
-   radial-gradient(ellipse 13% 46% at var(--light-x) var(--light-y),#b00b1a69,transparent 100%),
-   radial-gradient(ellipse 39% 85% at var(--light-x) var(--light-y),#79081285 0%,#35070b44 42%,transparent 100%),
-   radial-gradient(ellipse 72% 90% at var(--bounce-x) var(--bounce-y),#4a080c49,transparent 86%);
+   radial-gradient(ellipse 4% 32% at var(--light-x) var(--light-y),#ff3547 0%,#ff001deb 18%,#ff001200 100%),
+   radial-gradient(ellipse 16% 50% at var(--light-x) var(--light-y),#f5001bf0 0%,#d50019d9 24%,#b3000c75 55%,transparent 100%),
+   radial-gradient(ellipse 48% 76% at var(--light-x) var(--light-y),#a90013d9 0%,#79000dbd 31%,#45020b8c 56%,transparent 100%),
+   radial-gradient(ellipse 65% 76% at var(--bounce-x) var(--bounce-y),#7d000e8c 0%,#44020a65 38%,transparent 100%);
  }
- #performance{--light-x:102%;--light-y:38%;--bounce-x:0%;--bounce-y:91%;border-top:0;}
- #releases{--light-x:-2%;--light-y:36%;--bounce-x:100%;--bounce-y:75%;}
- #sets{--light-x:102%;--light-y:63%;--bounce-x:0%;--bounce-y:0%;}
- #press{--light-x:-2%;--light-y:55%;--bounce-x:100%;--bounce-y:90%;}
- footer{--light-x:100%;--light-y:100%;--bounce-x:0%;--bounce-y:0%;}
- /* Grazing reflections on the dark surfaces, without red outlines around cards. */
- #performance figure{box-shadow:0 12px 30px #0007;}
- #performance figure:last-child{box-shadow:10px 0 42px #a30a1938,0 12px 30px #0007;}
- #sets>img{box-shadow:16px 0 56px #a00a1742,0 16px 40px #0006;}
- #press .pressFiles img{box-shadow:0 12px 30px #0006;}
- .hero{background:#080708;}
+ #performance{--light-x:100%;--light-y:38%;--bounce-x:0%;--bounce-y:91%;border-top:0}
+ #releases{--light-x:0%;--light-y:36%;--bounce-x:100%;--bounce-y:75%}
+ #sets{--light-x:100%;--light-y:63%;--bounce-x:0%;--bounce-y:0%}
+ #press{--light-x:0%;--light-y:55%;--bounce-x:100%;--bounce-y:90%}
+ footer{--light-x:100%;--light-y:90%;--bounce-x:0%;--bounce-y:0%}
+ #performance figure{box-shadow:0 12px 30px #000b}
+ #performance figure:last-child{box-shadow:16px 0 56px #ed001950,0 12px 30px #000a}
+ #performance figure:first-child{box-shadow:-12px 16px 44px #96000e44,0 12px 30px #0008}
+ #sets>img{box-shadow:18px 0 64px #ef001949,0 16px 40px #0008}
+ #press .pressFiles img{box-shadow:0 12px 30px #0009}
+ .hero{background:#160306}
  .hero::after{background:
-  radial-gradient(ellipse 24% 95% at -5% 47%,#a30d1e86 0%,#4f081146 38%,transparent 88%),
-  linear-gradient(90deg,#080708 23%,transparent 66%),
-  linear-gradient(0deg,#080708 0%,#08070899 12%,transparent 36%);
+  radial-gradient(ellipse 4% 57% at 0% 40%,#ff3041 0%,#ff0017b3 30%,transparent 100%),
+  radial-gradient(ellipse 23% 94% at 0% 45%,#e00018dd 0%,#8a0012b8 35%,#39030966 66%,transparent 100%),
+  radial-gradient(ellipse 55% 70% at 0% 100%,#6b000e78,transparent 90%),
+  linear-gradient(90deg,#110305 23%,transparent 66%),
+  linear-gradient(0deg,#120306 0%,#0d060899 12%,transparent 36%);
  }
- .hero::before{height:0;background:none;}
- header{background:linear-gradient(110deg,#10090bfa,#09090af5 55%,#14080cf5);border-bottom-color:#ffffff20}
+ .hero::before{height:0;background:none}
+ header{background:linear-gradient(110deg,#3b050bf5,#0b0809fa 49%,#260308fa);border-bottom-color:#ffffff20}
  header nav a:last-child,header nav a:last-child:hover{color:#111}
  .tag::before{background:#bdbdbd;box-shadow:none}
  .setLinks .play>span:first-child{color:#222}
  .setLinks .play:hover>span:first-child{border-color:#777}
  #kit>span{color:#222}
  :focus-visible{outline-color:#fff}
- #dock{background:#140b0ef5;border-top-color:#ffffff30}
+ #dock{background:#240509fa;border-top-color:#ffffff30}
  @media(max-width:640px){
+  body{background:linear-gradient(90deg,#2c0308,#0b0708 48%,#310409)}
   main>section:not(.hero)::before,footer::before{
    background:
-    radial-gradient(ellipse 24% 28% at var(--light-x) var(--light-y),#c5111c75,transparent 100%),
-    radial-gradient(ellipse 64% 58% at var(--light-x) var(--light-y),#750b1369 0%,#30080c38 46%,transparent 100%),
-    radial-gradient(ellipse 70% 70% at var(--bounce-x) var(--bounce-y),#40090d38,transparent 95%);
+    radial-gradient(ellipse 8% 23% at var(--light-x) var(--light-y),#ff3042f5,#ff0016b0 28%,transparent 100%),
+    radial-gradient(ellipse 27% 38% at var(--light-x) var(--light-y),#e4001bd9 0%,#b80012a6 37%,transparent 100%),
+    radial-gradient(ellipse 75% 64% at var(--light-x) var(--light-y),#85000ec4 0%,#47020a94 40%,transparent 100%),
+    radial-gradient(ellipse 75% 67% at var(--bounce-x) var(--bounce-y),#72000e75,transparent 90%);
   }
   .hero::after{background:
-   radial-gradient(ellipse 60% 48% at -12% 83%,#820a1859,transparent 90%),
-   linear-gradient(0deg,#080708 14%,#080708b8 43%,transparent 70%),
+   radial-gradient(ellipse 11% 22% at 0% 75%,#fa132ce8,#e40018b0 28%,transparent 100%),
+   radial-gradient(ellipse 63% 55% at 0% 83%,#a80013a6,#4a020b70 40%,transparent 90%),
+   linear-gradient(0deg,#160306 14%,#080708b8 43%,transparent 70%),
    linear-gradient(90deg,#0004,transparent 68%)}
   #performance{--light-y:69%}
  }
