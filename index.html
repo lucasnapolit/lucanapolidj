@@ -50,7 +50,18 @@ header{height:58px}header img{height:56px}nav{font-size:11px;gap:3.3vw;letter-sp
 #releaseNav{display:flex;align-items:center;justify-content:space-between;border-top:var(--line);margin:0 0 12px;padding-top:10px}
 #releaseNav button{font: bold 12px monospace;text-transform:uppercase;width:auto;min-width:44px;padding:0 10px;border:var(--line)}
 #releaseNav button:hover{background:white;color:black;text-decoration:none}
-#position{color:#ccc;letter-spacing:.06em}
+#releaseNav #position{background:#eee;color:#101010;letter-spacing:0;padding:0 6px}
+#position::after{content:"＋"}
+#position[aria-expanded=true]::after{content:"−"}
+#releaseNav button:disabled{opacity:.5;cursor:default}
+#releaseList{position:relative;max-height:min(35dvh,260px);overflow:auto;border:var(--line);margin-bottom:10px;overscroll-behavior:contain}
+#releaseList button{width:100%;min-height:48px;justify-content:flex-start;text-align:left;gap:10px;padding:8px 12px;font:bold 15px Arial;border-bottom:var(--line)}
+#releaseList span{color:#bbb;font:12px monospace}
+#releaseList button[aria-current=true],#releaseList button:hover{background:#333}
+#releaseList button:focus-visible{outline-offset:-3px}
+#releaseList button[aria-current=true]::after{content:"✓";margin-left:auto}
+#releaseList p{background:#050505;color:#ccc;padding:10px 12px}
+@media(max-width:360px){#releaseNav #position{gap:4px;font-size:11px}}
 dialog h3{min-width:0;overflow-wrap:anywhere;letter-spacing:-.03em}
 dialog .row button{flex:none}
 dialog .row img{aspect-ratio:1;object-fit:cover}
@@ -626,9 +637,9 @@ Copy set link + booking email
 <button id="stop" aria-label="Close player">×</button></aside>
 <dialog aria-labelledby="selected"><div class="row"><img alt="" hidden><h3 aria-live="polite" aria-atomic="true" id="selected"></h3><button id="minimize" class="mono" aria-label="Minimize player">− Min</button><button id="closePlayer" aria-label="Close player">×</button></div><div id="releaseNav" role="group" aria-label="Browse releases" hidden>
 <button id="previous" aria-label="Previous release">← Prev</button>
-<span class="mono" id="position"></span>
+<button id="position" aria-expanded="false" aria-controls="releaseList"></button>
 <button id="next" aria-label="Next release">Next →</button>
-</div><div id="player"><div id="frame"></div><div id="wait" hidden><img alt="" hidden><span class="mono" role="status"></span></div></div>
+</div><div id="releaseList" role="group" aria-label="Choose a release" hidden></div><div id="player"><div id="frame"></div><div id="wait" hidden><img alt="" hidden><span class="mono" role="status"></span></div></div>
 <div class="bottom mono"><button id="retry" type="button" aria-label="Reload player if blank">↻ Reload player</button><div id="links" style="display:contents"></div></div></dialog>
 <script>
 const cards=Array.from(document.querySelectorAll('#rack .record'));
@@ -669,7 +680,7 @@ let waitTimer;
 function listen(title,src,links,cover,height=352){
  if(!dock.hidden && $('#player iframe')?.src===src){$('#restore').click();return}
  if(!modal.open)returnTo=document.activeElement;
- if(!cover){current=-1;queue=[];$('#releaseNav').hidden=true}
+ if(!cover){toggleList(false);current=-1;queue=[];$('#releaseNav').hidden=true}
  setDock(false);
  $('#selected').textContent=title;
  const img=$('dialog img');
@@ -720,6 +731,7 @@ function listen(title,src,links,cover,height=352){
  modal.scrollTop=0;
 }
 $('#minimize').onclick=()=>{
+ toggleList(false);
  $('#restore span').textContent=$('#selected').textContent;
  modal.close();
  setDock(true);
@@ -744,9 +756,71 @@ $('#closePlayer').onclick=()=>modal.close();
 const catalog=$('#catalog');
 const featured=records.filter((record,i)=>cards[i].hasAttribute('data-featured'));
 let current=-1, matches=catalog.open?records:featured;
+const picker=$('#position'), releaseList=$('#releaseList');
+function toggleList(open){
+ picker.setAttribute('aria-expanded',String(open));
+ releaseList.hidden=!open;
+ releaseList.replaceChildren();
+ if(!open)return;
+ // Build only on demand. Browsing titles leaves the current embed mounted.
+ function group(label,items){
+  if(!items.length)return;
+  const heading=document.createElement('p');
+  heading.className='mono';
+  heading.textContent=label;
+  releaseList.append(heading);
+  for(const record of items){
+   const button=document.createElement('button');
+   const year=document.createElement('span');
+   year.textContent=record.year;
+   button.append(year,record.title);
+   if(record===queue[current])button.setAttribute('aria-current','true');
+   button.onclick=()=>{
+    picker.focus();
+    if(record===queue[current]){toggleList(false);return}
+    if(!queue.includes(record)){
+     catalog.open=true;
+     query.value='';
+     yearFilter='';
+     filterReleases();
+     queue=matches.slice();
+    }
+    selectRelease(queue.indexOf(record));
+   };
+   releaseList.append(button);
+  }
+ }
+ group(queue.length===records.length?'All releases':queue.length===featured.length && queue.every(r=>featured.includes(r))?'Featured':'Selection',queue);
+ group('Other releases · opens full catalog',records.filter(r=>!queue.includes(r)));
+ const active=releaseList.querySelector('[aria-current]');
+ if(active)releaseList.scrollTop=Math.max(0,active.offsetTop-48);
+}
+picker.onclick=()=>{
+ toggleList(releaseList.hidden);
+ if(!releaseList.hidden)releaseList.querySelector('[aria-current]').focus({preventScroll:true});
+};
+releaseList.onkeydown=e=>{
+ if(e.altKey || e.ctrlKey || e.metaKey || e.shiftKey)return;
+ const items=[...releaseList.querySelectorAll('button')];
+ const i=items.indexOf(e.target);
+ const target={Home:0,End:items.length-1,ArrowUp:i-1,ArrowDown:i+1}[e.key];
+ if(typeof target!=='number')return;
+ e.preventDefault();
+ items[(target+items.length)%items.length].focus();
+};
+modal.addEventListener('cancel',e=>{
+ if(!releaseList.hidden){
+  e.preventDefault();
+  toggleList(false);
+  picker.focus();
+ }
+});
 function updateReleaseNav(){
- $('#releaseNav').hidden=queue.length===1;
- $('#position').textContent=String(current+1).padStart(2,'0')+' / '+queue.length;
+ toggleList(false);
+ $('#releaseNav').hidden=false;
+ $('#previous').disabled=$('#next').disabled=queue.length===1;
+ picker.textContent='List '+(current+1)+'/'+queue.length;
+ picker.setAttribute('aria-label','List releases, '+(current+1)+' of '+queue.length);
 }
 function selectRelease(index){
  current=(index+queue.length)%queue.length;
@@ -758,7 +832,7 @@ function selectRelease(index){
 $('#previous').onclick=()=>selectRelease(current-1);
 $('#next').onclick=()=>selectRelease(current+1);
 modal.addEventListener('keydown',e=>{
- if(current<0 || queue.length<2 || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.repeat) return;
+ if(!releaseList.hidden || current<0 || queue.length<2 || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.repeat) return;
  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
   e.preventDefault();
   selectRelease(current+(e.key==='ArrowLeft'?-1:1));
@@ -767,6 +841,7 @@ modal.addEventListener('keydown',e=>{
 // Keep the iframe mounted when minimizing. Only an explicit close releases it.
 modal.onclose=()=>{if(dock.hidden && !modal.open)finishPlayer(true)};
 function finishPlayer(follow){
+ toggleList(false);
  clearTimeout(waitTimer);
  $('#wait').hidden=true;
  $('#retry').onclick=null;
