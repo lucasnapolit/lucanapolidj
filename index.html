@@ -29,6 +29,12 @@ section:not(.hero),footer{border-top:var(--line);padding:36px var(--pad) 48px}.r
 .art img{width:100%;height:100%;display:block;filter:grayscale(1);object-fit:cover}.art:after{content:'';position:absolute;bottom:10px;right:10px;background:#111 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath fill='white' d='M14 11L25 18L14 25Z'/%3E%3C/svg%3E") center/contain no-repeat;border:1px solid #fff9;border-radius:100%;width:36px;height:36px}.record:hover .art:after,.record:focus-visible .art:after{filter:invert(1)}.record strong{display:block;font-size:clamp(17px,1.55vw,28px);letter-spacing:-.04em;margin:14px 0 5px}.record small{color:#bbb;font-size:11px;letter-spacing:.02em}.bottom{margin:26px 0 0;display:flex;gap:24px;flex-wrap:wrap}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:5vw}.split img{width:100%;height:100%;object-fit:cover;filter:grayscale(1)}.setRow{display:flex;align-items:center;gap:12px;border-bottom:var(--line)}
 .setRow a:first-child{flex:1;align-items:flex-start;flex-direction:column;gap:4px;padding:12px 0}
+#sendSet{margin:10px 0 15px}
+#copySet{width:100%;border:1px solid #999;justify-content:space-between;padding:10px 12px;min-height:46px;background:#161616}
+#copySet:hover,#copySet:focus-visible{background:#fff;color:#080808}
+#copySet svg{flex:none}
+#setStatus{display:block;font-size:14px;line-height:1.45;color:#ddd;margin-top:8px}
+#setText{margin-top:8px;width:100%;font:16px/1.4 Arial,sans-serif;background:#111;border:1px solid #999;color:white;padding:10px;resize:vertical}
 .setRow strong{font-size:clamp(16px,1.4vw,24px);letter-spacing:-.03em}
 .setRow small{font-size:11px;color:#ccc;letter-spacing:.04em}
 .setRow button,.cue{width:94px;border:1px solid #878787;flex:none}
@@ -581,6 +587,13 @@ dialog .row{gap:8px}
 </section>
 <section class="split" id="sets"><img src="seconback.jpg" loading="lazy" alt="Luca Napoli at the decks"><div><h2>DJ sets</h2><div class="list">
 <div class="setRow"><a href="https://youtu.be/pesWwnhBoys"><strong>Dune Park · Buenos Aires</strong><small>YouTube ↗ · From start</small></a><a class="cue mono" href="https://youtu.be/pesWwnhBoys?t=3720" aria-label="Watch Dune Park on YouTube from 1 hour 2 minutes">1:02:00 ↗</a></div>
+<div id="sendSet" hidden>
+<button class="mono" type="button" id="copySet" aria-label="Copy set link and booking email for Dune Park at 1:02:00">
+Copy set link + booking email
+<svg width="20" height="20" fill="none" stroke="currentColor" aria-hidden="true"><rect x="7" y="6" width="10" height="11"/><path d="M4 13H2V2H12V3"/></svg></button>
+<span id="setStatus" role="status">Dune Park · YouTube from 1:02:00</span>
+<textarea readonly hidden rows="5" id="setText" aria-label="Dune Park set link and booking email" aria-describedby="setStatus"></textarea>
+</div>
 <div class="setRow"><a href="https://www.mixcloud.com/GlamSessions/luca-napoli-bs-as-arg-side-b/"><strong>Glam Sessions · Side B</strong><small>Mixcloud ↗ · <time datetime="PT7353S">2:02:33</time></small></a>
 <button hidden class="mono" aria-label="Open player for Glam Sessions · Side B" aria-haspopup="dialog">Player</button></div>
 <div class="setRow"><a href="https://www.mixcloud.com/ciclo-demon-roof/podcast-demon-roof-63-lucas-napoli/"><strong>Demon Roof #63</strong><small>Mixcloud ↗ · <time datetime="PT3658S">1:00:58</time></small></a>
@@ -947,6 +960,30 @@ if(window.fetch && window.TextEncoder && URL.createObjectURL && $('.pressFiles a
   }finally{kit.disabled=false}
  };
 }
+// Keep the share text in sync with the public set and booking links.
+const copySet=$('#copySet'), setStatus=$('#setStatus'), setText=$('#setText');
+const setHint=setStatus.textContent;
+let clearSetStatus;
+copySet.onclick=async()=>{
+ const cue=$('#sets .cue');
+ const title=$('#sets .setRow strong').textContent;
+ const message=['Luca Napoli — '+title+' ('+cue.textContent.split(' ')[0]+')',cue.href,'Booking · '+$('#email').textContent].join('\n');
+ clearTimeout(clearSetStatus);
+ setStatus.textContent=setHint;
+ try{
+  await navigator.clipboard.writeText(message);
+  setText.hidden=true;
+  setStatus.textContent='Copied · Set link and booking email';
+  clearSetStatus=setTimeout(()=>setStatus.textContent=setHint,4000);
+ }catch{
+  setStatus.textContent='Use Copy on the selected text below.';
+  setText.value=message;
+  setText.hidden=false;
+  setText.focus();
+  setText.select();
+ }
+};
+$('#sendSet').hidden=false;
 document.querySelectorAll('[data-copy]').forEach(b=>{
  const original=b.innerHTML;
  b.onclick=async()=>{
