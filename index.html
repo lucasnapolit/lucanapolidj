@@ -444,6 +444,17 @@ header nav a:not(:last-child):hover{text-decoration-color:var(--ember);text-unde
  html:has(#liveView[open]){overflow:hidden}
 }
 @media print{#liveView{display:none}}
+@media screen{
+ #brief{background:#100d0ee8;border:1px solid #55474b;border-top:2px solid #fb4052;border-radius:4px;padding:16px;margin-bottom:16px}
+ #brief h3{font-size:clamp(22px,2vw,32px);line-height:1.15;margin-bottom:6px}
+ #brief p{color:#ddd;font-size:16px;line-height:1.45;margin-bottom:12px}
+ #brief a{display:flex;justify-content:space-between;border-top:1px solid #51474a;font-weight:bold;gap:6px;flex-wrap:wrap;padding:6px 0;overflow-wrap:anywhere}
+ #brief small{color:#ddd;font-size:11px}
+ #brief button{width:100%;margin-top:8px;border-color:#ada2a4}
+ #brief textarea{width:100%;font:16px/1.35 Arial;background:#111;color:white;padding:8px}
+ #briefStatus:not(:empty){display:block;font:14px/1.5 Arial;margin-top:8px}
+}
+@media print{#brief{display:none}}
 </style>
 <noscript><style>.pressActions,.copy{display:none}@page{margin:13mm}
 @media print{
@@ -766,6 +777,14 @@ Copy set link + booking email
 <button hidden class="mono" aria-label="Open player for Underclub" aria-haspopup="dialog">Player</button></div>
 </div></div></section>
 <section class="split" id="press"><div><h2>Press</h2>
+<div id="brief" hidden>
+<h3>Luca Napoli</h3>
+<p>DJ &amp; producer · Barcelona<br>Raw, hypnotic techno with a dark groove.</p>
+<div id="briefLinks"></div>
+<button class="outline mono" id="copyBrief">Copy booking summary</button>
+<span id="briefStatus" role="status"></span>
+<textarea readonly hidden id="briefText" rows="6" aria-label="Booking summary"></textarea>
+</div>
 <button type="button" class="mono" id="kit" hidden>Download press kit <span>ZIP ↓</span></button>
 <span id="kitStatus" role="status"></span>
 <div class="pressFiles">
@@ -1151,6 +1170,37 @@ function pressArchive(files){
  end.setUint32(16,offset,true);
  return new Blob([...entries,...directory,end],{type:'application/zip'});
 }
+// Keep the press summary, clipboard and ZIP in sync with the current selection.
+const briefLines=['Luca Napoli — DJ & producer · Barcelona',$('.pitch').textContent];
+function briefLink(label,caption,url){
+ const a=document.createElement('a');
+ const small=document.createElement('small');
+ small.textContent=caption+' ↗';
+ a.href=url;
+ if(a.protocol==='https:'){a.target='_blank';a.rel='noopener'}
+ a.append(label,small);
+ $('#briefLinks').append(a);
+ briefLines.push(a.protocol==='mailto:'?'Booking · '+label:label+' · '+caption+'\n'+url);
+}
+briefLink($('#sets .setRow strong').textContent,'Set · 1:02:00',$('.play').href);
+for(const release of featured.slice(0,2))briefLink(release.title,'Spotify',release.spotify);
+briefLink($('#email').textContent,'Booking',$('#email').href);
+const summaryText=briefLines.join('\n\n');
+$('#brief').hidden=false;
+$('#copyBrief').onclick=async()=>{
+ const box=$('#briefText'),status=$('#briefStatus');
+ box.hidden=true;
+ try{
+  await navigator.clipboard.writeText(summaryText);
+  status.textContent='Copied · Set, two releases and booking email';
+ }catch{
+  box.value=summaryText;
+  box.hidden=false;
+  box.focus();
+  box.select();
+  status.textContent='Text selected. Use Copy to share.';
+ }
+};
 const kit=$('#kit');
 if(window.fetch && window.TextEncoder && URL.createObjectURL && $('.pressFiles a').protocol!=='file:'){
  kit.hidden=false;
@@ -1175,13 +1225,14 @@ if(window.fetch && window.TextEncoder && URL.createObjectURL && $('.pressFiles a
    const bio=['LUCA NAPOLI',$('#bio').textContent,'Booking · '+$('#email').textContent,'Dune Park · '+$('.play').href].join('\r\n\r\n');
    files.push({name:'Luca-Napoli-Bio.txt',bytes:new TextEncoder().encode(bio)});
    const link=document.createElement('a');
+   files.push({name:'Luca-Napoli-Booking.txt',bytes:new TextEncoder().encode(summaryText)});
    link.href=URL.createObjectURL(pressArchive(files));
    link.download='Luca-Napoli-Press-Kit.zip';
    document.body.append(link);
    link.click();
    link.remove();
    setTimeout(()=>URL.revokeObjectURL(link.href),60000);
-   status.textContent='ZIP ready · Portrait, logo, bio and contact';
+   status.textContent='ZIP ready · Booking summary, portrait, logo, bio and contact';
   }catch{
    status.textContent='ZIP unavailable. Download the portrait and logo separately and use Copy bio.';
    if(status.id==='liveStatus'){
