@@ -428,6 +428,22 @@ header nav a:not(:last-child):hover{text-decoration-color:var(--ember);text-unde
 #liveStatus a{text-decoration:underline}
 #liveKit,#livePress{padding:0 12px;min-height:44px;background:#100608;color:white;border:1px solid #bc8787}
 #liveKit:hover,#livePress:hover{background:#480712}
+@media screen{
+ #performance figure{position:relative}
+ .expandPhoto{position:absolute;inset:0;width:100%;height:100%;cursor:zoom-in}
+ .expandPhoto:focus-visible{outline-offset:-5px}
+ .expandPhoto span{position:absolute;bottom:8px;right:8px;display:grid;place-items:center;width:40px;height:40px;background:#090909dc;border:1px solid #fff9;font-size:23px}
+ .expandPhoto:hover span{background:#670917}
+ #liveView{padding:0;background:#090909;width:min(95vw,680px);max-height:96vh;max-height:96dvh}
+ #liveView::backdrop{background:#000e}
+ #liveView img{display:block;width:100%;height:calc(94vh - 112px);height:calc(94dvh - 112px);object-fit:contain;filter:grayscale(1)}
+ #liveView div{display:flex;align-items:center;justify-content:space-between;padding:4px 8px;gap:4px}
+ #liveView button{font:22px Arial;width:48px}
+ #liveView a{flex:1;background:#241014;border:1px solid #985960}
+ #liveView :focus-visible{outline-offset:-3px}
+ html:has(#liveView[open]){overflow:hidden}
+}
+@media print{#liveView{display:none}}
 </style>
 <noscript><style>.pressActions,.copy{display:none}@page{margin:13mm}
 @media print{
@@ -1256,5 +1272,47 @@ document.querySelectorAll('[data-copy]').forEach(b=>{
  addEventListener('load',queue);
  catalog.addEventListener('toggle',queue);
  render();
+})();
+</script><dialog id="liveView" aria-label="Live photographs">
+<div class="mono"><button aria-label="Previous photo">←</button><span aria-live="polite" aria-atomic="true"></span><button aria-label="Next photo">→</button><button autofocus aria-label="Close photographs">×</button></div>
+<img alt="">
+<div class="mono"><a target="_blank" rel="noopener">Dune Park set ↗</a><a>Booking ↗</a></div>
+</dialog>
+<script>
+(()=>{
+ const view=document.getElementById('liveView');
+ if(!view.showModal)return;
+ const photos=[...document.querySelectorAll('#performance figure img')];
+ const [prev,next,close]=view.querySelectorAll('button');
+ const [set,booking]=view.querySelectorAll('a');
+ set.href=document.querySelector('.play').href;
+ booking.href=document.getElementById('email').href;
+ const frame=view.querySelector('img');
+ let index=0;
+ function show(i){
+  index=(i+photos.length)%photos.length;
+  frame.src=photos[index].src;
+  frame.alt=photos[index].alt;
+  view.querySelector('span').textContent='Live · '+(index+1)+' / '+photos.length;
+ }
+ photos.forEach((photo,i)=>{
+  const button=document.createElement('button');
+  button.className='expandPhoto';
+  button.setAttribute('aria-label','View full photo: '+photo.alt);
+  button.setAttribute('aria-haspopup','dialog');
+  button.innerHTML='<span aria-hidden="true">⤢</span>';
+  button.onclick=()=>{show(i);view.showModal()};
+  photo.after(button);
+ });
+ prev.onclick=()=>show(index-1);
+ next.onclick=()=>show(index+1);
+ close.onclick=()=>view.close();
+ view.onkeydown=e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+   e.preventDefault();
+   show(index+(e.key==='ArrowRight'?1:-1));
+  }
+ };
 })();
 </script></body></html>
